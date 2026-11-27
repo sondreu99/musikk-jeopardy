@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musikk-Jeopardy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festlig gameshow-kveld, høyt og tydelig på en TV på tvers av rommet
+   IDEA: et TV-quizbrett møter en forsterkerfront – lysende tavler, VU-søyler
+   PICTURE: selve brettet, 6×5 lysende ruter, er bildet
+   COLOUR and TYPE: dyp studioblå, gull for verdier, rød "on air"-aksent; Anton for tall, Archivo for tekst
+   LAYOUT: smal topplinje, brettet fyller skjermen, lagene som en scorelinje under */
+:root{color-scheme:dark;--bg:#06103f;--board:#0a1a7a;--tile:#1230b8;--tile2:#0d248f;--gold:#ffc93c;--red:#ff3b4e;--ink:#f4f1ff;--mute:#a9b3e8;--line:rgba(255,255,255,.14)}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 80% at 50% -10%,#18308f 0,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;background:rgba(255,255,255,.1);font-weight:600}
+button:hover{background:rgba(255,255,255,.18)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.gold{background:var(--gold);color:#1a1400}.gold:hover{background:#ffd866}
+.red{background:var(--red);color:#fff}.red:hover{background:#ff5d6d}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px max(3vw,14px) 10px}
+h1{font:400 clamp(30px,4.4vw,52px)/1.05 Anton,Impact,sans-serif;margin:0;letter-spacing:.01em;display:flex;align-items:flex-end;gap:14px}
+.eq{display:flex;gap:4px;align-items:flex-end;height:.8em}
+.eq i{width:7px;background:linear-gradient(var(--red),var(--gold));border-radius:2px;animation:eq 1s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}.eq i:nth-child(5){animation-delay:-.45s}
+@keyframes eq{from{height:20%}to{height:100%}}
+@media(prefers-reduced-motion:reduce){.eq i{animation:none;height:70%}}
+.tools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+main{padding:0 max(3vw,14px) 20px}
+.scroll{overflow-x:auto}
+.board{display:grid;grid-template-columns:repeat(var(--n,6),minmax(130px,1fr));gap:8px;background:#030a2e;padding:8px;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 0 0 2px #22389e}
+.cat{background:var(--board);border-radius:8px;min-height:84px;display:grid;place-items:center;text-align:center;padding:10px;font-weight:800;font-size:clamp(14px,1.4vw,19px);line-height:1.15;text-transform:uppercase;text-wrap:balance;border-bottom:3px solid var(--gold)}
+.tile{min-height:clamp(70px,11vh,110px);border-radius:8px;background:linear-gradient(180deg,var(--tile),var(--tile2));font:400 clamp(28px,3.4vw,48px)/1 Anton,Impact,sans-serif;color:var(--gold);text-shadow:0 3px 0 rgba(0,0,0,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);transition:transform .12s}
+.tile:hover{transform:scale(1.03);background:linear-gradient(180deg,#1a3ed6,var(--tile))}
+.tile.used{background:#071457;color:transparent;text-shadow:none;box-shadow:none;cursor:default;transform:none}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:16px}
+.team{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:6px}
+.team.lead{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.team input{background:transparent;border:0;border-bottom:1px dashed var(--line);font-weight:800;font-size:17px;padding:4px 0;width:100%}
+.score{font:400 40px/1 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.score.neg{color:var(--red)}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.row button{min-height:36px;padding:0 10px;font-size:14px}
+.addteam{border:2px dashed var(--line);background:transparent;border-radius:14px;min-height:110px;color:var(--mute)}
+.hint{color:var(--mute);font-size:14px;margin:12px 0 0}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(2,6,30,.88);display:none;place-items:center;padding:16px;z-index:10;backdrop-filter:blur(4px)}
+.ov.on{display:grid}
+.card{width:min(980px,100%);max-height:96vh;overflow:auto;background:linear-gradient(180deg,#1435c4,#0b2188);border-radius:20px;padding:clamp(18px,3vw,40px);box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.12);text-align:center;position:relative}
+.meta{color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.dbl{display:inline-block;background:var(--red);color:#fff;font:400 28px/1 Anton,sans-serif;padding:8px 18px;border-radius:8px;margin-bottom:10px;transform:rotate(-2deg)}
+.q{font-weight:800;font-size:clamp(24px,3.6vw,44px);line-height:1.15;margin:18px 0;text-wrap:balance}
+.a{font:400 clamp(28px,4vw,50px)/1.1 Anton,Impact,sans-serif;color:var(--gold);margin:6px 0 18px;text-wrap:balance}
+.a[hidden]{display:none}
+.link{color:var(--gold);font-weight:700;font-size:18px}
+.ctrl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.timer{font:400 34px/1 Anton,sans-serif;min-width:70px;display:inline-grid;place-items:center;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--red)}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:18px;text-align:left}
+.pt{background:rgba(0,0,0,.22);border-radius:12px;padding:10px 12px}
+.pt b{display:block;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt .row button{flex:1}
+.ok{background:#1fa463;color:#fff}.ok:hover{background:#27c176}
+.sp{position:fixed;left:-9999px;top:0;width:320px;height:80px;opacity:0;pointer-events:none}
+.sp.show{position:static;opacity:1;pointer-events:auto;width:100%;max-width:560px;margin:12px auto 0}
+.ps{color:var(--mute);font-size:15px;align-self:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.spbox{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;display:grid;gap:10px;max-width:760px}
+.spbox h2{margin:0;font-size:20px}.spbox label{display:grid;gap:4px;font-weight:700;font-size:14px}.spbox .row input{flex:1}
+.pill{align-self:center;font-size:14px;font-weight:700;padding:8px 12px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--mute);white-space:nowrap}.pill.on{background:#1fa463;color:#fff}
+.x{position:absolute;top:10px;right:10px;width:44px;padding:0;font-size:22px}
+/* editor */
+.ed{display:none}.ed.on{display:block}
+.edcats{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.edcat{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:12px}
+.edcat>input{font-weight:800;text-transform:uppercase}
+.edq{border-top:1px solid var(--line);padding-top:8px;margin-top:8px;display:grid;gap:5px}
+.edq label{font-size:13px;color:var(--gold);font-weight:700}
+.ed input,.ed textarea{width:100%;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px}
+.ed textarea{min-height:44px;resize:vertical}
+.json{width:100%;min-height:120px;font:13px/1.4 ui-monospace,monospace!important}
+.win{text-align:center;padding:24px;margin-top:16px;border-radius:16px;background:linear-gradient(90deg,var(--red),#ff8a3c);font-weight:800;font-size:clamp(20px,3vw,32px)}
+.win[hidden]{display:none}
+@media(max-width:600px){header{gap:10px}.tools{margin-left:0}.tools button{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Musikk-Jeopardy</h1>
+  <div class="tools"><span id="spPill" class="pill">Spotify ikke tilkoblet</span>
+    <button id="editBtn">Rediger spørsmål</button>
+    <button id="newBtn" class="red">Nytt spill</button>
+  </div>
+</header>
+
+<main>
+  <section id="play">
+    <div class="scroll"><div class="board" id="board"></div></div>
+    <div class="win" id="win" hidden></div>
+    <div class="teams" id="teams"></div>
+    <p class="hint">Trykk på en rute. Mellomrom viser svaret, Esc lukker. Én skjult rute gir dobbel pott. Koble til Spotify under «Rediger spørsmål» før dere starter. Klikk på et lagnavn for å endre det.</p>
+  </section>
+
+  <section class="ed" id="ed">
+    <div class="ctrl" style="justify-content:flex-start">
+      <button id="edDone" class="gold">Ferdig – tilbake til spillet</button>
+      <button id="addCat">Legg til kategori</button>
+      <button id="resetData">Gjenopprett eksempelspørsmål</button>
+    </div>
+    <div class="spbox">
+      <h2>Spotify</h2>
+      <p class="hint" style="margin:0">Krever Spotify Premium og en app fra developer.spotify.com. Lim inn appens Client ID, og legg inn adressen under som Redirect URI i appen.</p>
+      <label>Client ID<input id="spCid" autocomplete="off" spellcheck="false"></label>
+      <label>Redirect URI<div class="row"><input id="spRedir" readonly><button id="spCopy">Kopier</button></div></label>
+      <div class="row"><button id="spLogin" class="gold">Koble til Spotify</button><button id="spOut">Koble fra</button><span id="spStatus" class="ps"></span></div>
+    </div>
+    <div class="edcats" id="edcats"></div>
+    <details style="margin-top:16px">
+      <summary style="cursor:pointer;font-weight:700">Sikkerhetskopi (kopier / lim inn)</summary>
+      <p class="hint">Kopier teksten og lagre den et sted, eller lim inn en tidligere kopi og trykk «Last inn».</p>
+      <textarea class="json" id="json"></textarea>
+      <div class="ctrl" style="justify-content:flex-start"><button id="copyJson">Kopier</button><button id="loadJson">Last inn</button><span id="jsonMsg" class="hint" style="margin:0;align-self:center"></span></div>
+    </details>
+  </section>
+</main>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mq">
+  <div class="card">
+    <button class="x" id="mx" aria-label="Lukk uten å telle">×</button>
+    <div id="mdbl"></div>
+    <div class="meta" id="mmeta"></div>
+    <div class="q" id="mq"></div>
+    <div id="mlink"></div>
+    <div class="ctrl" id="mplayrow" hidden><button id="mplay" class="red">▶ Spill klipp</button><span class="ps" id="mps"></span></div>
+    <div class="ctrl">
+      <button id="mtimer"><span class="timer" id="mt">20</span>&nbsp;Start nedtelling</button>
+      <button id="mreveal" class="gold">Vis svar</button>
+    </div>
+    <div class="a" id="ma" hidden></div>
+    <div class="pts" id="mpts"></div>
+    <div class="ctrl"><button id="mnone">Ingen fikk det – lukk ruten</button></div>
+  </div>
+</div>
+
+<script>
+{
+const SAMPLE={cats:[
+ {name:"Drikke",qs:[
+  ["Hvilket ord er det eneste som ropes i instrumentallåten «Tequila» av The Champs fra 1958?","«Tequila!»"],
+  ["Hvilket band hadde en stor hit med «Red Red Wine» i 1983?","UB40"],
+  ["Hvilket britisk band ga ut «Champagne Supernova» i 1995?","Oasis"],
+  ["Hvem ga ut «Escape (The Piña Colada Song)» i 1979?","Rupert Holmes"],
+  ["Hvilken rapper ga ut «Gin and Juice» i 1994?","Snoop Dogg (den gang Snoop Doggy Dogg)"]]},
+ {name:"Reklame",qs:[
+  ["Hvilke fire ord synges på slutten av Freias reklamer for melkesjokolade?","«Et lite stykke Norge»"],
+  ["Hvilken brus brukte låten «I'd Like to Teach the World to Sing» i en kjent reklame fra 1971?","Coca-Cola"],
+  ["Feist fikk en verdenshit med «1234» i 2007 etter at den ble brukt i reklame for hvilket produkt?","iPod nano (Apple)"],
+  ["Hvilken Motown-klassiker ble brukt i Levi's berømte vaskeri-reklame fra 1985?","«I Heard It Through the Grapevine» – Marvin Gaye"],
+  ["Hvilken låt ble en hit i 1999 etter en Levi's-reklame med den gule dukken Flat Eric?","«Flat Beat» – Mr. Oizo"]]},
+ {name:"Norske Hits",qs:[
+  ["Hvilket norsk band ga ut «Take On Me» i 1985?","a-ha"],
+  ["Hvilken norsk komikerduo laget verdenshiten «The Fox (What Does the Fox Say?)» i 2013?","Ylvis"],
+  ["Hvilken norsk DJ og produsent står bak «Faded» fra 2015?","Alan Walker"],
+  ["Hvilken norsk produsent fikk gjennombrudd med «Firestone» i 2014 og spilte på avslutningen av OL i Rio 2016?","Kygo"],
+  ["Hvilken norsk artist fra Ålesund slo gjennom med «Don't Kill My Vibe» i 2017?","Sigrid"]]},
+ {name:"Fullfør teksten",qs:[
+  ["Fullfør teksten! (Lim inn Spotify-lenke under «Rediger spørsmål», og velg start og lengde så klippet stopper rett før linja.)",""],
+  ["Fullfør teksten! (Lim inn Spotify-lenke under «Rediger spørsmål», og velg start og lengde så klippet stopper rett før linja.)",""],
+  ["Fullfør teksten! (Lim inn Spotify-lenke under «Rediger spørsmål», og velg start og lengde så klippet stopper rett før linja.)",""],
+  ["Fullfør teksten! (Lim inn Spotify-lenke under «Rediger spørsmål», og velg start og lengde så klippet stopper rett før linja.)",""],
+  ["Fullfør teksten! (Lim inn Spotify-lenke under «Rediger spørsmål», og velg start og lengde så klippet stopper rett før linja.)",""]]}
+]};
+const VALS=[100,200,300,400,500];
+const fromSample=()=>({cats:SAMPLE.cats.map(c=>({name:c.name,qs:c.qs.map(([q,a],i)=>({v:VALS[i],q,a,link:"",start:"",len:""}))}))});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=()=>{try{localStorage.setItem("mjs-data",JSON.stringify(data));localStorage.setItem("mjs-game",JSON.stringify(game))}catch(e){}};
+const pickDbl=()=>{const c=Math.floor(Math.random()*data.cats.length),n=data.cats[c]?.qs.length||1;return c+"-"+(Math.floor(Math.random()*(n-2))+2)};
+let data=load("mjs-data",null)||fromSample();
+let game=load("mjs-game",null)||{used:{},teams:[{name:"Lag 1",score:0},{name:"Lag 2",score:0},{name:"Lag 3",score:0}],dbl:null};
+if(!game.dbl)game.dbl=pickDbl();
+const $=id=>document.getElementById(id);
+let cur=null,tInt=null;
+
+function renderBoard(){
+  const b=$("board"),n=data.cats.length;b.style.setProperty("--n",n);
+  const rows=Math.max(...data.cats.map(c=>c.qs.length),0);
+  let h=data.cats.map(c=>`<div class="cat">${esc(c.name)}</div>`).join("");
+  for(let r=0;r<rows;r++)h+=data.cats.map((c,ci)=>{const q=c.qs[r],k=ci+"-"+r;
+    if(!q)return `<div></div>`;const u=game.used[k];
+    return `<button class="tile${u?" used":""}" data-k="${k}" ${u?'disabled aria-label="Brukt"':""}>${esc(q.v)}</button>`}).join("");
+  b.innerHTML=h;
+  const total=data.cats.reduce((s,c)=>s+c.qs.length,0),done=Object.keys(game.used).length;
+  const w=$("win");
+  if(total&&done>=total&&game.teams.length){const top=Math.max(...game.teams.map(t=>t.score));const ws=game.teams.filter(t=>t.score===top).map(t=>t.name);
+    w.textContent=(ws.length>1?"Uavgjort mellom ":"Vinner: ")+ws.join(" og ")+" med "+top+" poeng!";w.hidden=false}else w.hidden=true;
+}
+function renderTeams(){
+  const top=Math.max(...game.teams.map(t=>t.score),-Infinity);
+  $("teams").innerHTML=game.teams.map((t,i)=>`<div class="team${t.score===top&&t.score>0?" lead":""}">
+    <input value="${esc(t.name)}" data-name="${i}" aria-label="Lagnavn">
+    <div class="score${t.score<0?" neg":""}">${t.score}</div>
+    <div class="row"><button data-adj="${i}" data-d="-100">−100</button><button data-adj="${i}" data-d="100">+100</button><button data-del="${i}" aria-label="Fjern lag">Fjern</button></div>
+  </div>`).join("")+`<button class="addteam" id="addTeam">+ Legg til lag</button>`;
+}
+function render(){renderBoard();renderTeams();save()}
+
+function openQ(k){
+  const [ci,qi]=k.split("-").map(Number),c=data.cats[ci],q=c.qs[qi];
+  const dbl=k===game.dbl,val=q.v*(dbl?2:1);cur={k,val};
+  $("mdbl").innerHTML=dbl?`<span class="dbl">Dobbel pott!</span>`:"";
+  $("mmeta").textContent=c.name+" · "+val+" poeng";
+  $("mq").textContent=q.q;
+  const tid=trackId(q.link);sp.hide();$("mps").textContent="";
+  $("mplayrow").hidden=!tid;
+  if(tid){cur.clip={uri:"spotify:track:"+tid,start:secs(q.start),len:Number(q.len)||20};$("mplay").textContent="▶ Spill "+cur.clip.len+" sek";sp.load(cur.clip.uri)}
+  $("mlink").innerHTML=!tid&&/^https?:\/\//i.test(q.link||"")?`<a class="link" href="${esc(q.link)}" target="_blank" rel="noopener">Åpne lydklipp ↗</a>`:"";
+  $("ma").textContent=q.a;$("ma").hidden=true;$("mreveal").textContent="Vis svar";
+  $("mpts").innerHTML=game.teams.map((t,i)=>`<div class="pt"><b>${esc(t.name)}</b><div class="row"><button class="ok" data-ok="${i}">Riktig +${val}</button><button data-bad="${i}">Feil −${val}</button></div></div>`).join("");
+  stopT();$("mt").textContent="20";$("mt").classList.remove("low");
+  $("ov").classList.add("on");$("mreveal").focus();
+}
+function closeQ(mark){stopT();sp.stop();if(mark&&cur){game.used[cur.k]=1}cur=null;$("ov").classList.remove("on");render()}
+function stopT(){clearInterval(tInt);tInt=null}
+function startT(){stopT();let s=20;$("mt").textContent=s;$("mt").classList.remove("low");
+  tInt=setInterval(()=>{s--;$("mt").textContent=s;if(s<=5)$("mt").classList.add("low");if(s<=0)stopT()},1000)}
+function reveal(){const a=$("ma");a.hidden=!a.hidden;if(!a.hidden&&cur&&cur.clip)sp.show();$("mreveal").textContent=a.hidden?"Vis svar":"Skjul svar"}
+
+$("board").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t&&!t.disabled)openQ(t.dataset.k)});
+$("teams").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.id==="addTeam"){game.teams.push({name:"Lag "+(game.teams.length+1),score:0});render();return}
+  if(b.dataset.adj){game.teams[+b.dataset.adj].score+=+b.dataset.d;render()}
+  if(b.dataset.del){game.teams.splice(+b.dataset.del,1);render()}});
+$("teams").addEventListener("change",e=>{const i=e.target.dataset.name;if(i!=null){game.teams[+i].name=e.target.value.trim()||"Lag";render()}});
+$("mpts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!cur)return;
+  if(b.dataset.ok){game.teams[+b.dataset.ok].score+=cur.val;$("ma").hidden=false;closeQ(true)}
+  else if(b.dataset.bad){game.teams[+b.dataset.bad].score-=cur.val;b.disabled=true;b.textContent="Trukket";renderTeams();save()}});
+$("mreveal").onclick=reveal;$("mplay").onclick=()=>{if(cur&&cur.clip)sp.play(cur.clip)};$("mtimer").onclick=startT;
+$("mnone").onclick=()=>closeQ(true);$("mx").onclick=()=>closeQ(false);
+$("ov").addEventListener("click",e=>{if(e.target.id==="ov")closeQ(false)});
+document.addEventListener("keydown",e=>{if(!$("ov").classList.contains("on"))return;
+  if(e.key==="Escape")closeQ(false);
+  else if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();reveal()}});
+
+let armed=null;
+$("newBtn").onclick=()=>{const b=$("newBtn");
+  if(!armed){b.textContent="Sikker? Klikk igjen";armed=setTimeout(()=>{armed=null;b.textContent="Nytt spill"},3000);return}
+  clearTimeout(armed);armed=null;b.textContent="Nytt spill";
+  game.used={};game.teams.forEach(t=>t.score=0);game.dbl=pickDbl();render()};
+
+/* editor */
+function renderEd(){
+  $("edcats").innerHTML=data.cats.map((c,ci)=>`<div class="edcat">
+   <input value="${esc(c.name)}" data-cn="${ci}" aria-label="Kategorinavn">
+   ${c.qs.map((q,qi)=>`<div class="edq">
+     <label>${esc(q.v)} poeng</label>
+     <textarea data-f="q" data-c="${ci}" data-q="${qi}" placeholder="Spørsmål">${esc(q.q)}</textarea>
+     <input data-f="a" data-c="${ci}" data-q="${qi}" value="${esc(q.a)}" placeholder="Svar">
+     <input data-f="link" data-c="${ci}" data-q="${qi}" value="${esc(q.link)}" placeholder="Spotify-lenke til låten (valgfritt)">
+     <div class="two"><input data-f="start" data-c="${ci}" data-q="${qi}" value="${esc(q.start)}" placeholder="Start, f.eks. 1:05"><input data-f="len" data-c="${ci}" data-q="${qi}" value="${esc(q.len)}" placeholder="Sekunder (20)" inputmode="numeric"></div>
+   </div>`).join("")}
+   <div class="ctrl" style="justify-content:flex-start;margin-bottom:0"><button data-delcat="${ci}">Fjern kategori</button></div>
+  </div>`).join("");
+  $("json").value=JSON.stringify(data,null,1);
+}
+$("edcats").addEventListener("input",e=>{const t=e.target;
+  if(t.dataset.cn!=null)data.cats[+t.dataset.cn].name=t.value;
+  else if(t.dataset.f)data.cats[+t.dataset.c].qs[+t.dataset.q][t.dataset.f]=t.value;
+  save()});
+$("edcats").addEventListener("click",e=>{const b=e.target.closest("[data-delcat]");if(!b)return;
+  data.cats.splice(+b.dataset.delcat,1);game.used={};game.dbl=pickDbl();save();renderEd()});
+$("addCat").onclick=()=>{data.cats.push({name:"Ny kategori",qs:VALS.map(v=>({v,q:"",a:"",link:"",start:"",len:""}))});save();renderEd()};
+$("resetData").onclick=()=>{data=fromSample();game.used={};game.dbl=pickDbl();save();renderEd()};
+$("editBtn").onclick=()=>{$("play").style.display="none";$("ed").classList.add("on");$("editBtn").style.display="none";renderEd()};
+$("edDone").onclick=()=>{$("play").style.display="";$("ed").classList.remove("on");$("editBtn").style.display="";if(!game.used||!game.dbl)game.dbl=pickDbl();render()};
+$("copyJson").onclick=async()=>{try{await navigator.clipboard.writeText($("json").value);$("jsonMsg").textContent="Kopiert."}catch(e){$("json").select();$("jsonMsg").textContent="Merk teksten og kopier manuelt."}};
+$("loadJson").onclick=()=>{try{const d=JSON.parse($("json").value);if(!Array.isArray(d.cats))throw 0;
+  d.cats=d.cats.map(c=>({name:String(c.name||""),qs:(c.qs||[]).map((q,i)=>({v:Number(q.v)||VALS[i]||100,q:String(q.q||""),a:String(q.a||""),link:String(q.link||""),start:String(q.start||""),len:String(q.len||"")}))}));
+  data=d;game.used={};game.dbl=pickDbl();save();renderEd();$("jsonMsg").textContent="Lastet inn."}catch(e){$("jsonMsg").textContent="Kunne ikke lese teksten."}};
+
+/* Spotify Web Playback SDK */
+function trackId(l){const m=String(l||"").match(/track[\/:]([A-Za-z0-9]{22})/);return m?m[1]:null}
+function secs(t){t=String(t||"").trim();if(!t)return 0;const p=t.split(":").map(Number);return p.some(isNaN)?0:p.reduce((a,b)=>a*60+b,0)}
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const cid=()=>(LS.get("mjs-sp-cid")||"").trim();
+const sp={player:null,device:null,timer:null,pending:null,
+  redirect:()=>location.origin+location.pathname.replace(/index\.html$/i,""),
+  msg(t){$("mps").textContent=t},
+  setStatus(t,ok){$("spStatus").textContent=t;const p=$("spPill");p.textContent=ok?"Spotify tilkoblet":"Spotify ikke tilkoblet";p.classList.toggle("on",!!ok)},
+  tok(){try{return JSON.parse(LS.get("mjs-sp-tok")||"null")}catch(e){return null}},
+  async login(){
+    if(!cid()){this.setStatus("Lim inn Client ID først.");return}
+    if(!window.isSecureContext||!crypto.subtle){this.setStatus("Siden må åpnes fra https (f.eks. GitHub Pages) eller http://127.0.0.1 for å koble til Spotify.");return}
+    const ver=b64u(crypto.getRandomValues(new Uint8Array(48)));LS.set("mjs-sp-ver",ver);
+    const ch=b64u(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ver)));
+    const q=new URLSearchParams({client_id:cid(),response_type:"code",redirect_uri:this.redirect(),code_challenge_method:"S256",code_challenge:ch,scope:"streaming user-read-email user-read-private user-modify-playback-state user-read-playback-state"});
+    location.href="https://accounts.spotify.com/authorize?"+q},
+  async tokenReq(body){
+    const r=await fetch("https://accounts.spotify.com/api/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(body)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.access_token)throw new Error(j.error_description||j.error||("HTTP "+r.status));
+    const old=this.tok()||{};
+    LS.set("mjs-sp-tok",JSON.stringify({a:j.access_token,r:j.refresh_token||old.r,e:Date.now()+(j.expires_in||3600)*1000}))},
+  async handleRedirect(){
+    const u=new URLSearchParams(location.search);if(!u.has("code")&&!u.has("error"))return;
+    history.replaceState(null,"",location.pathname.replace(/index\.html$/i,""));
+    if(u.get("error")){this.setStatus("Spotify avviste innloggingen: "+u.get("error"));return}
+    try{await this.tokenReq({client_id:cid(),grant_type:"authorization_code",code:u.get("code"),redirect_uri:this.redirect(),code_verifier:LS.get("mjs-sp-ver")||""})}
+    catch(e){this.setStatus("Kunne ikke hente tilgang: "+e.message)}},
+  async access(){
+    const t=this.tok();if(!t)return null;if(t.e>Date.now()+60000)return t.a;if(!t.r)return null;
+    try{await this.tokenReq({client_id:cid(),grant_type:"refresh_token",refresh_token:t.r});return this.tok().a}catch(e){return null}},
+  logout(){LS.set("mjs-sp-tok",null);if(this.player)this.player.disconnect();this.player=null;this.device=null;this.setStatus("Ikke tilkoblet.")},
+  startTimer(c){clearTimeout(this.timer);this.timer=setTimeout(()=>{try{this.player.pause()}catch(e){}this.msg("Stopp! Trykk for å høre igjen.")},c.len*1000)},
+  async init(){
+    await this.handleRedirect();
+    if(!this.tok()){if(!$("spStatus").textContent)this.setStatus("Ikke tilkoblet.");return}
+    this.setStatus("Kobler til …");
+    window.onSpotifyWebPlaybackSDKReady=()=>{
+      const p=new Spotify.Player({name:"Musikk-Jeopardy",getOAuthToken:cb=>{this.access().then(a=>cb(a||""))},volume:0.9});this.player=p;
+      p.addListener("ready",({device_id})=>{this.device=device_id;this.setStatus("Tilkoblet – klar til å spille.",true)});
+      p.addListener("not_ready",()=>{this.device=null;this.setStatus("Spilleren mistet forbindelsen. Last siden på nytt.")});
+      p.addListener("initialization_error",({message})=>this.setStatus("Nettleseren støtter ikke avspillingen: "+message));
+      p.addListener("authentication_error",()=>{LS.set("mjs-sp-tok",null);this.setStatus("Innloggingen gikk ut. Koble til på nytt.")});
+      p.addListener("account_error",()=>this.setStatus("Spotify krever Premium for å spille her."));
+      p.addListener("playback_error",({message})=>this.msg("Avspillingsfeil: "+message));
+      p.addListener("player_state_changed",s=>{if(this.pending&&s&&!s.paused&&!s.loading){const c=this.pending;this.pending=null;this.msg("Spiller …");this.startTimer(c)}});
+      p.connect()};
+    const s=document.createElement("script");s.src="https://sdk.scdn.co/spotify-player.js";
+    s.onerror=()=>this.setStatus("Fikk ikke lastet Spotify-spilleren. Sjekk nettet.");document.body.appendChild(s)},
+  async play(clip){
+    clearTimeout(this.timer);this.pending=null;
+    if(this.player)this.player.activateElement();
+    if(!this.device){this.msg("Spotify er ikke tilkoblet. Koble til under «Rediger spørsmål».");return}
+    this.msg("Starter …");
+    const a=await this.access();if(!a){this.msg("Innloggingen gikk ut. Koble til på nytt.");return}
+    this.pending=clip;
+    const r=await fetch("https://api.spotify.com/v1/me/player/play?device_id="+encodeURIComponent(this.device),{method:"PUT",headers:{Authorization:"Bearer "+a,"Content-Type":"application/json"},body:JSON.stringify({uris:[clip.uri],position_ms:Math.round(clip.start*1000)})}).catch(()=>null);
+    if(!r||!r.ok){this.pending=null;this.msg("Spotify svarte med feil"+(r?" ("+r.status+")":"")+". Prøv igjen.");return}
+    setTimeout(()=>{if(this.pending===clip){this.pending=null;this.msg("Spiller …");this.startTimer(clip)}},2500)},
+  stop(){clearTimeout(this.timer);this.pending=null;if(this.player)try{this.player.pause()}catch(e){}},
+  load(){},show(){},hide(){}};
+$("spCid").value=cid();$("spRedir").value=sp.redirect();
+$("spCid").addEventListener("input",e=>LS.set("mjs-sp-cid",e.target.value.trim()));
+$("spCopy").onclick=async()=>{try{await navigator.clipboard.writeText(sp.redirect());$("spCopy").textContent="Kopiert"}catch(e){$("spRedir").select()}};
+$("spLogin").onclick=()=>sp.login();$("spOut").onclick=()=>sp.logout();
+
+render();sp.init();
+}
+</script>
+</body>
+</html>
