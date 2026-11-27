@@ -12,10 +12,10 @@
    PICTURE: selve brettet, 6×5 lysende ruter, er bildet
    COLOUR and TYPE: dyp studioblå, gull for verdier, rød "on air"-aksent; Anton for tall, Archivo for tekst
    LAYOUT: smal topplinje, brettet fyller skjermen, lagene som en scorelinje under */
-:root{color-scheme:dark;--bg:#06103f;--board:#0a1a7a;--tile:#1230b8;--tile2:#0d248f;--gold:#ffc93c;--red:#ff3b4e;--ink:#f4f1ff;--mute:#a9b3e8;--line:rgba(255,255,255,.14)}
+:root{color-scheme:dark;--bg:#3d0626;--board:#7a0a4a;--tile:#c2187a;--tile2:#960f5c;--gold:#ffc93c;--red:#ff3b4e;--ink:#f4f1ff;--mute:#f2b8d8;--line:rgba(255,255,255,.14)}
 :root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(120% 80% at 50% -10%,#18308f 0,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body{margin:0;background:radial-gradient(120% 80% at 50% -10%,#8f1858 0,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;background:rgba(255,255,255,.1);font-weight:600}
 button:hover{background:rgba(255,255,255,.18)}
@@ -32,11 +32,11 @@ h1{font:400 clamp(30px,4.4vw,52px)/1.05 Anton,Impact,sans-serif;margin:0;letter-
 .tools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 main{padding:0 max(3vw,14px) 20px}
 .scroll{overflow-x:auto}
-.board{display:grid;grid-template-columns:repeat(var(--n,6),minmax(130px,1fr));gap:8px;background:#030a2e;padding:8px;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 0 0 2px #22389e}
+.board{display:grid;grid-template-columns:repeat(var(--n,6),minmax(130px,1fr));gap:8px;background:#2a0419;padding:8px;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 0 0 2px #9e2268}
 .cat{background:var(--board);border-radius:8px;min-height:84px;display:grid;place-items:center;text-align:center;padding:10px;font-weight:800;font-size:clamp(14px,1.4vw,19px);line-height:1.15;text-transform:uppercase;text-wrap:balance;border-bottom:3px solid var(--gold)}
 .tile{min-height:clamp(70px,11vh,110px);border-radius:8px;background:linear-gradient(180deg,var(--tile),var(--tile2));font:400 clamp(28px,3.4vw,48px)/1 Anton,Impact,sans-serif;color:var(--gold);text-shadow:0 3px 0 rgba(0,0,0,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);transition:transform .12s}
-.tile:hover{transform:scale(1.03);background:linear-gradient(180deg,#1a3ed6,var(--tile))}
-.tile.used{background:#071457;color:transparent;text-shadow:none;box-shadow:none;cursor:default;transform:none}
+.tile:hover{transform:scale(1.03);background:linear-gradient(180deg,#d62a8c,var(--tile))}
+.tile.used{background:#4a0830;color:transparent;text-shadow:none;box-shadow:none;cursor:default;transform:none}
 .teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:16px}
 .team{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:6px}
 .team.lead{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
@@ -48,9 +48,9 @@ main{padding:0 max(3vw,14px) 20px}
 .addteam{border:2px dashed var(--line);background:transparent;border-radius:14px;min-height:110px;color:var(--mute)}
 .hint{color:var(--mute);font-size:14px;margin:12px 0 0}
 /* modal */
-.ov{position:fixed;inset:0;background:rgba(2,6,30,.88);display:none;place-items:center;padding:16px;z-index:10;backdrop-filter:blur(4px)}
+.ov{position:fixed;inset:0;background:rgba(30,2,18,.88);display:none;place-items:center;padding:16px;z-index:10;backdrop-filter:blur(4px)}
 .ov.on{display:grid}
-.card{width:min(980px,100%);max-height:96vh;overflow:auto;background:linear-gradient(180deg,#1435c4,#0b2188);border-radius:20px;padding:clamp(18px,3vw,40px);box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.12);text-align:center;position:relative}
+.card{width:min(980px,100%);max-height:96vh;overflow:auto;background:linear-gradient(180deg,#c2187a,#7d0c4c);border-radius:20px;padding:clamp(18px,3vw,40px);box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.12);text-align:center;position:relative}
 .meta{color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:.02em}
 .dbl{display:inline-block;background:var(--red);color:#fff;font:400 28px/1 Anton,sans-serif;padding:8px 18px;border-radius:8px;margin-bottom:10px;transform:rotate(-2deg)}
 .q{font-weight:800;font-size:clamp(24px,3.6vw,44px);line-height:1.15;margin:18px 0;text-wrap:balance}
@@ -102,7 +102,7 @@ main{padding:0 max(3vw,14px) 20px}
     <div class="scroll"><div class="board" id="board"></div></div>
     <div class="win" id="win" hidden></div>
     <div class="teams" id="teams"></div>
-    <p class="hint">Trykk på en rute. Mellomrom viser svaret, Esc lukker. Én skjult rute gir dobbel pott. Koble til Spotify under «Rediger spørsmål» før dere starter. Klikk på et lagnavn for å endre det.</p>
+    <p class="hint">Trykk på en rute. Mellomrom viser svaret, Esc lukker. To skjulte ruter gir dobbel pott. Koble til Spotify under «Rediger spørsmål» før dere starter. Klikk på et lagnavn for å endre det.</p>
   </section>
 
   <section class="ed" id="ed">
@@ -179,10 +179,10 @@ const fromSample=()=>({cats:SAMPLE.cats.map(c=>({name:c.name,qs:c.qs.map(([q,a],
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const save=()=>{try{localStorage.setItem("mjs-data",JSON.stringify(data));localStorage.setItem("mjs-game",JSON.stringify(game))}catch(e){}};
-const pickDbl=()=>{const c=Math.floor(Math.random()*data.cats.length),n=data.cats[c]?.qs.length||1;return c+"-"+(Math.floor(Math.random()*(n-2))+2)};
+const pickDbl=()=>{const opts=[];data.cats.forEach((c,ci)=>c.qs.forEach((q,qi)=>{if(qi>=2)opts.push(ci+"-"+qi)}));const out=[];while(out.length<2&&opts.length)out.push(opts.splice(Math.floor(Math.random()*opts.length),1)[0]);return out};
 let data=load("mjs-data",null)||fromSample();
 let game=load("mjs-game",null)||{used:{},teams:[{name:"Lag 1",score:0},{name:"Lag 2",score:0},{name:"Lag 3",score:0}],dbl:null};
-if(!game.dbl)game.dbl=pickDbl();
+if(!Array.isArray(game.dbl)||game.dbl.length<2)game.dbl=pickDbl();
 const $=id=>document.getElementById(id);
 let cur=null,tInt=null;
 
@@ -211,7 +211,7 @@ function render(){renderBoard();renderTeams();save()}
 
 function openQ(k){
   const [ci,qi]=k.split("-").map(Number),c=data.cats[ci],q=c.qs[qi];
-  const dbl=k===game.dbl,val=q.v*(dbl?2:1);cur={k,val};
+  const dbl=(game.dbl||[]).includes(k),val=q.v*(dbl?2:1);cur={k,val};
   $("mdbl").innerHTML=dbl?`<span class="dbl">Dobbel pott!</span>`:"";
   $("mmeta").textContent=c.name+" · "+val+" poeng";
   $("mq").textContent=q.q;
@@ -276,7 +276,7 @@ $("edcats").addEventListener("click",e=>{const b=e.target.closest("[data-delcat]
 $("addCat").onclick=()=>{data.cats.push({name:"Ny kategori",qs:VALS.map(v=>({v,q:"",a:"",link:"",start:"",len:""}))});save();renderEd()};
 $("resetData").onclick=()=>{data=fromSample();game.used={};game.dbl=pickDbl();save();renderEd()};
 $("editBtn").onclick=()=>{$("play").style.display="none";$("ed").classList.add("on");$("editBtn").style.display="none";renderEd()};
-$("edDone").onclick=()=>{$("play").style.display="";$("ed").classList.remove("on");$("editBtn").style.display="";if(!game.used||!game.dbl)game.dbl=pickDbl();render()};
+$("edDone").onclick=()=>{$("play").style.display="";$("ed").classList.remove("on");$("editBtn").style.display="";if(!Array.isArray(game.dbl)||game.dbl.length<2)game.dbl=pickDbl();render()};
 $("copyJson").onclick=async()=>{try{await navigator.clipboard.writeText($("json").value);$("jsonMsg").textContent="Kopiert."}catch(e){$("json").select();$("jsonMsg").textContent="Merk teksten og kopier manuelt."}};
 $("loadJson").onclick=()=>{try{const d=JSON.parse($("json").value);if(!Array.isArray(d.cats))throw 0;
   d.cats=d.cats.map(c=>({name:String(c.name||""),qs:(c.qs||[]).map((q,i)=>({v:Number(q.v)||VALS[i]||100,q:String(q.q||""),a:String(q.a||""),link:String(q.link||""),start:String(q.start||""),len:String(q.len||"")}))}));
