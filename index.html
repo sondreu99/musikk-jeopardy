@@ -137,7 +137,7 @@ main{padding:0 max(3vw,14px) 20px}
     <div id="mlink"></div>
     <div class="ctrl" id="mplayrow" hidden><button id="mplay" class="red">▶ Spill klipp</button><span class="ps" id="mps"></span></div>
     <div class="ctrl">
-      <button id="mtimer"><span class="timer" id="mt">20</span>&nbsp;Start nedtelling</button>
+      <button id="mtimer"><span class="timer" id="mt">10</span>&nbsp;Start nedtelling</button>
       <button id="mreveal" class="gold">Vis svar</button>
     </div>
     <div class="a" id="ma" hidden></div>
@@ -221,12 +221,12 @@ function openQ(k){
   $("mlink").innerHTML=!tid&&/^https?:\/\//i.test(q.link||"")?`<a class="link" href="${esc(q.link)}" target="_blank" rel="noopener">Åpne lydklipp ↗</a>`:"";
   $("ma").textContent=q.a;$("ma").hidden=true;$("mreveal").textContent="Vis svar";
   $("mpts").innerHTML=game.teams.map((t,i)=>`<div class="pt"><b>${esc(t.name)}</b><div class="row"><button class="ok" data-ok="${i}">Riktig +${val}</button><button data-bad="${i}">Feil −${val}</button></div></div>`).join("");
-  stopT();$("mt").textContent="20";$("mt").classList.remove("low");
+  stopT();$("mt").textContent="10";$("mt").classList.remove("low");
   $("ov").classList.add("on");$("mreveal").focus();
 }
 function closeQ(mark){stopT();sp.stop();if(mark&&cur){game.used[cur.k]=1}cur=null;$("ov").classList.remove("on");render()}
 function stopT(){clearInterval(tInt);tInt=null}
-function startT(n){stopT();let s=n||20;$("mt").textContent=s;$("mt").classList.remove("low");
+function startT(n){stopT();let s=n||10;$("mt").textContent=s;$("mt").classList.remove("low");
   tInt=setInterval(()=>{s--;$("mt").textContent=s;if(s<=5)$("mt").classList.add("low");if(s<=0)stopT()},1000)}
 function reveal(){const a=$("ma");a.hidden=!a.hidden;if(!a.hidden&&cur&&cur.clip)sp.show();$("mreveal").textContent=a.hidden?"Vis svar":"Skjul svar"}
 
@@ -239,7 +239,7 @@ $("teams").addEventListener("change",e=>{const i=e.target.dataset.name;if(i!=nul
 $("mpts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!cur)return;
   if(b.dataset.ok){game.teams[+b.dataset.ok].score+=cur.val;$("ma").hidden=false;closeQ(true)}
   else if(b.dataset.bad){game.teams[+b.dataset.bad].score-=cur.val;b.disabled=true;b.textContent="Trukket";renderTeams();save()}});
-$("mreveal").onclick=reveal;$("mplay").onclick=()=>{if(cur&&cur.clip)sp.play(cur.clip)};$("mtimer").onclick=()=>startT(20);
+$("mreveal").onclick=reveal;$("mplay").onclick=()=>{if(cur&&cur.clip)sp.play(cur.clip)};$("mtimer").onclick=()=>startT(10);
 $("mnone").onclick=()=>closeQ(true);$("mx").onclick=()=>closeQ(false);
 $("ov").addEventListener("click",e=>{if(e.target.id==="ov")closeQ(false)});
 document.addEventListener("keydown",e=>{if(!$("ov").classList.contains("on"))return;
