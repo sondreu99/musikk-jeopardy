@@ -157,7 +157,7 @@ main{padding:0 max(3vw,14px) 20px}
     </div>
     <div class="a" id="ma" hidden></div>
     <div class="pts" id="mpts"></div>
-    <div class="ctrl"><button id="mnone">Ingen fikk det – lukk ruten</button></div>
+    <div class="ctrl"><button id="mnone">Lukk ruten</button></div>
   </div>
 </div>
 
@@ -239,7 +239,7 @@ function openQ(k){
   stopT();$("mt").textContent="10";$("mt").classList.remove("low");
   $("ov").classList.add("on");$("mreveal").focus();
 }
-function closeQ(mark){stopT();sp.stop();if(mark&&cur){game.used[cur.k]=1}cur=null;$("ov").classList.remove("on");render()}
+function closeQ(mark){stopT();sp.stop();if(cur&&(mark||cur.scored)){game.used[cur.k]=1}cur=null;$("ov").classList.remove("on");render()}
 function stopT(){clearInterval(tInt);tInt=null}
 function startT(n){stopT();let s=n||10;$("mt").textContent=s;$("mt").classList.remove("low");
   tInt=setInterval(()=>{s--;$("mt").textContent=s;if(s<=5)$("mt").classList.add("low");if(s<=0)stopT()},1000)}
@@ -252,8 +252,8 @@ $("teams").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
   if(b.dataset.del){game.teams.splice(+b.dataset.del,1);render()}});
 $("teams").addEventListener("change",e=>{const i=e.target.dataset.name;if(i!=null){game.teams[+i].name=e.target.value.trim()||"Lag";render()}});
 $("mpts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!cur)return;
-  if(b.dataset.ok){game.teams[+b.dataset.ok].score+=cur.val;$("ma").hidden=false;closeQ(true)}
-  else if(b.dataset.bad){game.teams[+b.dataset.bad].score-=cur.val;b.disabled=true;b.textContent="Trukket";renderTeams();save()}});
+  if(b.dataset.ok){game.teams[+b.dataset.ok].score+=cur.val;cur.scored=true;$("ma").hidden=false;sp.show();$("mreveal").textContent="Skjul svar";b.disabled=true;b.textContent="Fikk +"+cur.val;renderTeams();save()}
+  else if(b.dataset.bad){game.teams[+b.dataset.bad].score-=cur.val;cur.scored=true;b.disabled=true;b.textContent="Trukket";renderTeams();save()}});
 $("mreveal").onclick=reveal;$("mplay").onclick=()=>{if(cur&&cur.clip)sp.play(cur.clip)};$("mtimer").onclick=()=>startT(10);
 $("mnone").onclick=()=>closeQ(true);$("mx").onclick=()=>closeQ(false);
 $("ov").addEventListener("click",e=>{if(e.target.id==="ov")closeQ(false)});
