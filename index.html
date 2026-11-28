@@ -232,7 +232,7 @@ function openQ(k){
   $("mq").textContent=q.q;
   const tid=trackId(q.link);sp.hide();$("mps").textContent="";
   $("mplayrow").hidden=!tid;
-  if(tid){cur.clip={uri:"spotify:track:"+tid,start:secs(q.start),len:Number(q.len)||20};$("mplay").textContent="▶ Spill "+cur.clip.len+" sek";sp.load(cur.clip.uri)}
+  if(tid){cur.clip={uri:"spotify:track:"+tid,start:secs(q.start),len:Number(q.len)||20,rstart:String(q.rstart||"").trim()?secs(q.rstart):null};$("mplay").textContent="▶ Spill "+cur.clip.len+" sek";sp.load(cur.clip.uri)}
   $("mlink").innerHTML=!tid&&/^https?:\/\//i.test(q.link||"")?`<a class="link" href="${esc(q.link)}" target="_blank" rel="noopener">Åpne lydklipp ↗</a>`:"";
   $("ma").textContent=q.a;$("ma").hidden=true;$("mreveal").textContent="Vis svar";
   $("mpts").innerHTML=game.teams.map((t,i)=>`<div class="pt"><b>${esc(t.name)}</b><div class="row"><button class="ok" data-ok="${i}">Riktig +${val}</button><button data-bad="${i}">Feil −${val}</button></div></div>`).join("");
@@ -277,6 +277,7 @@ function renderEd(){
      <input data-f="a" data-c="${ci}" data-q="${qi}" value="${esc(q.a)}" placeholder="Svar">
      <input data-f="link" data-c="${ci}" data-q="${qi}" value="${esc(q.link)}" placeholder="Spotify-lenke til låten (valgfritt)">
      <div class="two"><input data-f="start" data-c="${ci}" data-q="${qi}" value="${esc(q.start)}" placeholder="Start, f.eks. 1:05"><input data-f="len" data-c="${ci}" data-q="${qi}" value="${esc(q.len)}" placeholder="Sekunder (20)" inputmode="numeric"></div>
+     <input data-f="rstart" data-c="${ci}" data-q="${qi}" value="${esc(q.rstart)}" placeholder="Fortsett fra ved «Vis svar», f.eks. 2:10 (valgfritt)">
    </div>`).join("")}
    <div class="ctrl" style="justify-content:flex-start;margin-bottom:0"><button data-delcat="${ci}">Fjern kategori</button></div>
   </div>`).join("");
@@ -294,7 +295,7 @@ $("editBtn").onclick=()=>{$("play").style.display="none";$("ed").classList.add("
 $("edDone").onclick=()=>{$("play").style.display="";$("ed").classList.remove("on");$("editBtn").style.display="";if(!Array.isArray(game.dbl)||game.dbl.length<2)game.dbl=pickDbl();render()};
 $("copyJson").onclick=async()=>{try{await navigator.clipboard.writeText($("json").value);$("jsonMsg").textContent="Kopiert."}catch(e){$("json").select();$("jsonMsg").textContent="Merk teksten og kopier manuelt."}};
 $("loadJson").onclick=()=>{try{const d=JSON.parse($("json").value);if(!Array.isArray(d.cats))throw 0;
-  d.cats=d.cats.map(c=>({name:String(c.name||""),qs:(c.qs||[]).map((q,i)=>({v:Number(q.v)||VALS[i]||100,q:String(q.q||""),a:String(q.a||""),link:String(q.link||""),start:String(q.start||""),len:String(q.len||"")}))}));
+  d.cats=d.cats.map(c=>({name:String(c.name||""),qs:(c.qs||[]).map((q,i)=>({v:Number(q.v)||VALS[i]||100,q:String(q.q||""),a:String(q.a||""),link:String(q.link||""),start:String(q.start||""),len:String(q.len||""),rstart:String(q.rstart||"")}))}));
   data=d;game.used={};game.dbl=pickDbl();save();renderEd();$("jsonMsg").textContent="Lastet inn."}catch(e){$("jsonMsg").textContent="Kunne ikke lese teksten."}};
 
 /* Spotify Web Playback SDK */
@@ -363,6 +364,11 @@ const sp={player:null,device:null,timer:null,pending:null,
     clearTimeout(this.timer);this.pending=null;
     if(this.player)this.player.activateElement();
     if(!this.device)return;
+    if(clip.rstart!=null){
+      if(this.lastClip===clip.uri){try{await this.player.seek(Math.round(clip.rstart*1000));this.player.resume()}catch(e){}this.msg("Spiller videre …");return}
+      const a=await this.access();if(!a)return;
+      const r=await fetch("https://api.spotify.com/v1/me/player/play?device_id="+encodeURIComponent(this.device),{method:"PUT",headers:{Authorization:"Bearer "+a,"Content-Type":"application/json"},body:JSON.stringify({uris:[clip.uri],position_ms:Math.round(clip.rstart*1000)})}).catch(()=>null);
+      if(r&&r.ok)this.lastClip=clip.uri;this.msg(r&&r.ok?"Spiller videre …":"Fikk ikke spilt låten videre.");return}
     if(this.lastClip===clip.uri){try{this.player.resume()}catch(e){}this.msg("Spiller videre …");return}
     let st=null;try{st=await this.player.getCurrentState()}catch(e){}
     const t=st&&st.track_window&&st.track_window.current_track;
