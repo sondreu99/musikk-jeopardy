@@ -36,7 +36,7 @@ main{padding:0 max(3vw,14px) 20px}
 .cat{background:var(--board);border-radius:8px;min-height:84px;display:grid;place-items:center;text-align:center;padding:10px;font-weight:800;font-size:clamp(14px,1.4vw,19px);line-height:1.15;text-transform:uppercase;text-wrap:balance;border-bottom:3px solid var(--gold)}
 .tile{min-height:clamp(70px,11vh,110px);border-radius:8px;background:linear-gradient(180deg,var(--tile),var(--tile2));font:400 clamp(28px,3.4vw,48px)/1 Anton,Impact,sans-serif;color:var(--gold);text-shadow:0 3px 0 rgba(0,0,0,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);transition:transform .12s}
 .tile:hover{transform:scale(1.03);background:linear-gradient(180deg,#d62a8c,var(--tile))}
-.tile.used{background:#4a0830;color:transparent;text-shadow:none;box-shadow:none;cursor:default;transform:none}
+.tile.used{visibility:hidden}
 .teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:16px}
 .team{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:6px}
 .team.lead{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
@@ -239,11 +239,11 @@ function openQ(k){
   stopT();$("mt").textContent="10";$("mt").classList.remove("low");
   $("ov").classList.add("on");$("mreveal").focus();
 }
-function closeQ(mark){stopT();sp.stop();if(cur&&(mark||cur.scored)){game.used[cur.k]=1}cur=null;$("ov").classList.remove("on");render()}
+function closeQ(mark){stopT();sp.stop();if(cur&&cur.scored){game.used[cur.k]=1}cur=null;$("ov").classList.remove("on");render()}
 function stopT(){clearInterval(tInt);tInt=null}
 function startT(n){stopT();let s=n||10;$("mt").textContent=s;$("mt").classList.remove("low");
   tInt=setInterval(()=>{s--;$("mt").textContent=s;if(s<=5)$("mt").classList.add("low");if(s<=0)stopT()},1000)}
-function reveal(){const a=$("ma");a.hidden=!a.hidden;if(!a.hidden&&cur&&cur.clip)sp.show();$("mreveal").textContent=a.hidden?"Vis svar":"Skjul svar"}
+function reveal(){const a=$("ma");a.hidden=!a.hidden;if(!a.hidden&&cur&&cur.clip){stopT();sp.playOn(cur.clip)}$("mreveal").textContent=a.hidden?"Vis svar":"Skjul svar"}
 
 $("board").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t&&!t.disabled)openQ(t.dataset.k)});
 $("teams").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
@@ -252,8 +252,8 @@ $("teams").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
   if(b.dataset.del){game.teams.splice(+b.dataset.del,1);render()}});
 $("teams").addEventListener("change",e=>{const i=e.target.dataset.name;if(i!=null){game.teams[+i].name=e.target.value.trim()||"Lag";render()}});
 $("mpts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!cur)return;
-  if(b.dataset.ok){game.teams[+b.dataset.ok].score+=cur.val;cur.scored=true;$("ma").hidden=false;sp.show();$("mreveal").textContent="Skjul svar";b.disabled=true;b.textContent="Fikk +"+cur.val;renderTeams();save()}
-  else if(b.dataset.bad){game.teams[+b.dataset.bad].score-=cur.val;cur.scored=true;b.disabled=true;b.textContent="Trukket";renderTeams();save()}});
+  if(b.dataset.ok){game.teams[+b.dataset.ok].score+=cur.val;cur.scored=true;if($("ma").hidden&&cur.clip){stopT();sp.playOn(cur.clip)}$("ma").hidden=false;$("mreveal").textContent="Skjul svar";b.disabled=true;b.textContent="Fikk +"+cur.val;renderTeams();save()}
+  else if(b.dataset.bad){game.teams[+b.dataset.bad].score-=cur.val;b.disabled=true;b.textContent="Trukket";renderTeams();save()}});
 $("mreveal").onclick=reveal;$("mplay").onclick=()=>{if(cur&&cur.clip)sp.play(cur.clip)};$("mtimer").onclick=()=>startT(10);
 $("mnone").onclick=()=>closeQ(true);$("mx").onclick=()=>closeQ(false);
 $("ov").addEventListener("click",e=>{if(e.target.id==="ov")closeQ(false)});
@@ -358,6 +358,16 @@ const sp={player:null,device:null,timer:null,pending:null,
     const r=await fetch("https://api.spotify.com/v1/me/player/play?device_id="+encodeURIComponent(this.device),{method:"PUT",headers:{Authorization:"Bearer "+a,"Content-Type":"application/json"},body:JSON.stringify({uris:[clip.uri],position_ms:Math.round(clip.start*1000)})}).catch(()=>null);
     if(!r||!r.ok){this.pending=null;this.msg("Spotify svarte med feil"+(r?" ("+r.status+")":"")+". Prøv igjen.");return}
     setTimeout(()=>{if(this.pending===clip){this.pending=null;this.msg("Spiller …");this.startTimer(clip)}},2500)},
+  async playOn(clip){
+    clearTimeout(this.timer);this.pending=null;
+    if(this.player)this.player.activateElement();
+    if(!this.device)return;
+    let st=null;try{st=await this.player.getCurrentState()}catch(e){}
+    const t=st&&st.track_window&&st.track_window.current_track;
+    if(t&&(t.uri===clip.uri||t.id===clip.uri.split(":")[2])){if(st.paused)this.player.resume();this.msg("Spiller videre …");return}
+    const a=await this.access();if(!a)return;
+    const r=await fetch("https://api.spotify.com/v1/me/player/play?device_id="+encodeURIComponent(this.device),{method:"PUT",headers:{Authorization:"Bearer "+a,"Content-Type":"application/json"},body:JSON.stringify({uris:[clip.uri],position_ms:Math.round(clip.start*1000)})}).catch(()=>null);
+    this.msg(r&&r.ok?"Spiller …":"Fikk ikke spilt låten videre.")},
   stop(){clearTimeout(this.timer);this.pending=null;if(this.player)try{this.player.pause()}catch(e){}},
   load(){},show(){},hide(){}};
 $("spCid").value=cid();$("spRedir").value=sp.redirect();
