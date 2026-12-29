@@ -55,6 +55,8 @@ header,main{position:relative;z-index:1}
 }
 .flds{display:grid;grid-template-columns:1fr 1fr;gap:6px}.flds label{display:grid;gap:2px;font-size:12px;font-weight:700;color:var(--gold)}.flds input{font-weight:400;color:var(--ink)}
 .lk{font-size:13px;margin-top:-2px}
+.oldlist{display:grid;gap:8px;margin:0 0 14px;max-width:900px}.oldlist:empty{display:none}
+.olditem{background:rgba(255,255,255,.12);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.olditem div{flex:1 1 300px}.olditem b{display:block}
 .imgrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .imgrow img{width:64px;height:64px;object-fit:cover;border-radius:6px;border:2px solid #fff}
 .filebtn{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;background:rgba(255,255,255,.12);font-weight:600;font-size:14px;cursor:pointer}
@@ -160,6 +162,7 @@ main{padding:0 max(3vw,14px) 20px}
     <div class="ctrl" style="justify-content:flex-start">
       <button id="edDone" class="gold">Ferdig – tilbake til spillet</button><span id="saveMsg" class="ps" style="align-self:center"></span>
       <button id="addCat">Legg til kategori</button>
+      <button id="findOld" class="red">Finn tidligere spørsmål</button>
       <button id="resetData">Gjenopprett eksempelspørsmål</button>
     </div>
     <div class="spbox">
@@ -169,6 +172,7 @@ main{padding:0 max(3vw,14px) 20px}
       <label>Redirect URI<div class="row"><input id="spRedir" readonly><button id="spCopy">Kopier</button></div></label>
       <div class="row"><button id="spLogin" class="gold">Koble til Spotify</button><button id="spOut">Koble fra</button><span id="spStatus" class="ps"></span></div>
     </div>
+    <div id="oldList" class="oldlist"></div>
     <div class="edcats" id="edcats"></div>
     <details style="margin-top:16px">
       <summary style="cursor:pointer;font-weight:700">Sikkerhetskopi (kopier / lim inn)</summary>
@@ -379,6 +383,18 @@ $("editBtn").onclick=()=>{$("snow").style.display="none";$("play").style.display
 $("edDone").onclick=()=>{flushSave();$("snow").style.display="";$("play").style.display="";$("ed").classList.remove("on");$("editBtn").style.display="";if(!Array.isArray(game.dbl)||game.dbl.length<2)game.dbl=pickDbl();render()};
 $("json").closest("details").addEventListener("toggle",e=>{if(e.target.open)$("json").value=JSON.stringify(data)});
 $("copyJson").onclick=async()=>{try{await navigator.clipboard.writeText($("json").value);$("jsonMsg").textContent="Kopiert."}catch(e){$("json").select();$("jsonMsg").textContent="Merk teksten og kopier manuelt."}};
+$("findOld").onclick=()=>{const box=$("oldList"),found=[];
+  let keys=[];try{keys=Object.keys(localStorage)}catch(e){}
+  for(const k of keys){if(!/data/i.test(k)||k==="mjs-data")continue;
+    let d=null;try{d=JSON.parse(localStorage.getItem(k))}catch(e){}
+    if(!d||!Array.isArray(d.cats))continue;
+    const n=d.cats.reduce((a,c)=>a+(c.qs||[]).filter(q=>String(q.q||"").trim()).length,0);
+    found.push({k,d,n,names:d.cats.map(c=>String(c.name||"")).join(", ")})}
+  if(!found.length){box.innerHTML='<div class="olditem"><div><b>Fant ingen andre spørsmål i denne nettleseren.</b>Sjekk at du bruker samme PC og nettleser som sist, og samme adresse.</div></div>';return}
+  box.innerHTML=found.map((f,i)=>`<div class="olditem"><div><b>${esc(f.names)}</b>${f.n} spørsmål · lagret som «${esc(f.k)}»</div><button class="gold" data-old="${i}">Hent inn</button></div>`).join("");
+  box.onclick=e=>{const b=e.target.closest("[data-old]");if(!b)return;const f=found[+b.dataset.old];
+    $("json").value=JSON.stringify(f.d);$("loadJson").click();
+    box.innerHTML=`<div class="olditem"><div><b>Hentet inn: ${esc(f.names)}</b>Alt er lagret. Trykk «Ferdig» for å spille.</div></div>`}};
 $("loadJson").onclick=()=>{try{const d=JSON.parse($("json").value);if(!Array.isArray(d.cats))throw 0;
   d.cats=d.cats.map(c=>({name:String(c.name||""),qs:(c.qs||[]).map((q,i)=>({v:Number(q.v)||VALS[i]||100,q:String(q.q||""),a:String(q.a||""),link:String(q.link||""),start:String(q.start||""),len:String(q.len||""),rstart:String(q.rstart||""),img:keepImg(q.img),img2:keepImg(q.img2),isz:["s","m","l"].includes(q.isz)?q.isz:"m",cd:String(q.cd||"")}))}));
   data=d;game.used={};pickSpecial();save();renderEd();$("jsonMsg").textContent="Lastet inn."}catch(e){$("jsonMsg").textContent="Kunne ikke lese teksten."}};
