@@ -24,43 +24,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .red{background:var(--red);color:#fff}.red:hover{background:#ff5d6d}
 header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px max(3vw,14px) 10px}
 h1{font:400 clamp(30px,4.4vw,52px)/1.05 Anton,Impact,sans-serif;margin:0;letter-spacing:.01em;display:flex;align-items:flex-end;gap:14px}
-.tree{width:.85em;height:1em;flex:none}
-.snow{display:none;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-header,main{position:relative;z-index:1}
-.qimg{display:block;max-width:100%;max-height:52vh;margin:0 auto 2vh;border:8px solid #fff;border-radius:6px;box-shadow:0 14px 40px rgba(0,0,0,.45);transform:rotate(-1.5deg)}
-.qimg[hidden],.ctrl[hidden]{display:none}
-.splash{position:fixed;inset:0;z-index:30;display:none;place-items:center;text-align:center;cursor:pointer;padding:4vh 4vw;background:radial-gradient(circle at 50% 42%,#ffd75e 0,#e7a91d 28%,#ff52a2 72%,#6e0a18 100%)}
-.splash.gift{background:radial-gradient(circle at 50% 42%,#3fbf7f 0,#1f7a4c 32%,#e8358a 75%,#c2185f 100%)}
-.splash.on{display:grid}
-.sp-t{font:400 clamp(90px,19vw,320px)/.9 Anton,Impact,sans-serif;color:#fff;text-shadow:0 10px 0 rgba(0,0,0,.3);letter-spacing:.02em}
-.splash.gift .sp-t{color:#ffc93c}
-.sp-emo{font-size:clamp(70px,11vw,180px);line-height:1.1;margin-top:1vh}
-.sp-s{font-weight:800;font-size:clamp(22px,3vw,50px);color:#fff;margin-top:2vh;text-shadow:0 3px 0 rgba(0,0,0,.25)}
-.sp-h{margin-top:4vh;color:rgba(255,255,255,.75);font-size:clamp(14px,1.4vw,22px)}
-.splash.on .sp-in{animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes pop{from{transform:scale(.3) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
-@media(prefers-reduced-motion:reduce){.splash.on .sp-in{animation:none}}
-#mplayrow{align-items:center}
-.jclock{width:clamp(110px,10vw,180px);aspect-ratio:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}.jclock svg{width:100%;height:100%;display:block}
-.jclock.done #jnum{fill:#c8202f}
-.card.hasimg .q{font-size:clamp(24px,3.4vw,58px);margin:1vh auto 2vh}
-.card.hasimg .qimg{max-height:50vh}
-@media(min-width:1000px){
- .card.hasimg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-auto-rows:min-content;align-content:center;column-gap:3vw}
- .card.hasimg>*{grid-column:2}
- .card.hasimg .qimg{grid-column:1;grid-row:1/span 12;align-self:center;justify-self:center;max-height:88vh;max-width:100%;margin:0}
- .card.hasimg .q{font-size:clamp(24px,2.8vw,52px);margin:1vh 0 2vh}
- .card.hasimg .pts{grid-template-columns:1fr;gap:10px}
- .card.hasimg .pt{display:flex;align-items:center;gap:12px}.card.hasimg .pt b{margin:0;flex:0 1 auto;max-width:35%}.card.hasimg .pt button{white-space:nowrap;padding:0 14px}.card.hasimg .pt .row{flex:1}
-}
-.flds{display:grid;grid-template-columns:1fr 1fr;gap:6px}.flds label{display:grid;gap:2px;font-size:12px;font-weight:700;color:var(--gold)}.flds input{font-weight:400;color:var(--ink)}
-.lk{font-size:13px;margin-top:-2px}
-.oldlist{display:grid;gap:8px;margin:0 0 14px;max-width:900px}.oldlist:empty{display:none}
-.olditem{background:rgba(255,255,255,.12);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.olditem div{flex:1 1 300px}.olditem b{display:block}
-.imgrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.imgrow img{width:64px;height:64px;object-fit:cover;border-radius:6px;border:2px solid #fff}
-.filebtn{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;background:rgba(255,255,255,.12);font-weight:600;font-size:14px;cursor:pointer}
-.filebtn:focus-within{outline:3px solid var(--gold)}
 .eq{display:flex;gap:4px;align-items:flex-end;height:.8em}
 .eq i{width:7px;background:linear-gradient(var(--red),var(--gold));border-radius:2px;animation:eq 1s ease-in-out infinite alternate}
 .eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}.eq i:nth-child(5){animation-delay:-.45s}
@@ -117,7 +80,7 @@ main{padding:0 max(3vw,14px) 20px}
 .edcat>input{font-weight:800;text-transform:uppercase}
 .edq{border-top:1px solid var(--line);padding-top:8px;margin-top:8px;display:grid;gap:5px}
 .edq label{font-size:13px;color:var(--gold);font-weight:700}
-.ed input,.ed textarea,.ed select{width:100%;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px}
+.ed input,.ed textarea{width:100%;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px}
 .ed textarea{min-height:44px;resize:vertical}
 .json{width:100%;min-height:120px;font:13px/1.4 ui-monospace,monospace!important}
 .win{text-align:center;padding:24px;margin-top:16px;border-radius:16px;background:linear-gradient(90deg,var(--red),#ff8a3c);font-weight:800;font-size:clamp(20px,3vw,32px)}
@@ -126,7 +89,7 @@ main{padding:0 max(3vw,14px) 20px}
 
 /* stor TV-visning */
 .ov{padding:2vh 2vw}
-.card{width:100%;max-width:none;min-height:96vh;max-height:96vh;display:flex;flex-direction:column;justify-content:safe center;padding:clamp(20px,4vw,70px)}
+.card{width:100%;max-width:none;min-height:96vh;max-height:96vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,4vw,70px)}
 .meta{font-size:clamp(16px,1.8vw,30px)}
 .dbl{font-size:clamp(28px,3vw,52px);padding:10px 26px}
 .q{font-size:clamp(30px,5vw,88px);line-height:1.1;margin:2vh auto 3vh;max-width:24ch}
@@ -141,7 +104,6 @@ main{padding:0 max(3vw,14px) 20px}
 </style>
 </head>
 <body>
-<canvas class="snow" id="snow" aria-hidden="true"></canvas>
 <header>
   <h1><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Musikk-Jeopardy</h1>
   <div class="tools"><span id="spPill" class="pill">Spotify ikke tilkoblet</span>
@@ -155,14 +117,13 @@ main{padding:0 max(3vw,14px) 20px}
     <div class="scroll"><div class="board" id="board"></div></div>
     <div class="win" id="win" hidden></div>
     <div class="teams" id="teams"></div>
-    <p class="hint">Trykk på en rute. Mellomrom viser svaret, Esc lukker. To skjulte ruter er julegaver med dobbel pott. «Gi opp» viser svaret når ingen klarer det. Koble til Spotify under «Rediger spørsmål» før dere starter. Klikk på et lagnavn for å endre det.</p>
+    <p class="hint">Trykk på en rute. Mellomrom viser svaret, Esc lukker. To skjulte ruter gir dobbel pott. Koble til Spotify under «Rediger spørsmål» før dere starter. Klikk på et lagnavn for å endre det.</p>
   </section>
 
   <section class="ed" id="ed">
     <div class="ctrl" style="justify-content:flex-start">
-      <button id="edDone" class="gold">Ferdig – tilbake til spillet</button><span id="saveMsg" class="ps" style="align-self:center"></span>
+      <button id="edDone" class="gold">Ferdig – tilbake til spillet</button>
       <button id="addCat">Legg til kategori</button>
-      <button id="findOld" class="red">Finn tidligere spørsmål</button>
       <button id="resetData">Gjenopprett eksempelspørsmål</button>
     </div>
     <div class="spbox">
@@ -172,7 +133,6 @@ main{padding:0 max(3vw,14px) 20px}
       <label>Redirect URI<div class="row"><input id="spRedir" readonly><button id="spCopy">Kopier</button></div></label>
       <div class="row"><button id="spLogin" class="gold">Koble til Spotify</button><button id="spOut">Koble fra</button><span id="spStatus" class="ps"></span></div>
     </div>
-    <div id="oldList" class="oldlist"></div>
     <div class="edcats" id="edcats"></div>
     <details style="margin-top:16px">
       <summary style="cursor:pointer;font-weight:700">Sikkerhetskopi (kopier / lim inn)</summary>
@@ -183,30 +143,21 @@ main{padding:0 max(3vw,14px) 20px}
   </section>
 </main>
 
-<div class="splash" id="splash" aria-live="assertive"><div class="sp-in"><div class="sp-t" id="spT"></div><div class="sp-emo" id="spEmo"></div><div class="sp-s" id="spS"></div><div class="sp-h">Trykk for å fortsette</div></div></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mq">
   <div class="card">
     <button class="x" id="mx" aria-label="Lukk uten å telle">×</button>
     <div id="mdbl"></div>
     <div class="meta" id="mmeta"></div>
     <div class="q" id="mq"></div>
-    <img id="mimg" class="qimg" alt="Bilde til spørsmålet" hidden>
     <div id="mlink"></div>
-    <div class="ctrl" id="mplayrow" hidden><div class="jclock" id="jclock" aria-label="Tid igjen av sangen"><svg viewBox="0 0 120 120" aria-hidden="true">
-      <circle cx="60" cy="62" r="50" fill="#fff8e7" stroke="#ffc93c" stroke-width="5"/>
-      <circle cx="60" cy="62" r="42" fill="none" stroke="#f1dfc0" stroke-width="7"/>
-      <circle id="jring" cx="60" cy="62" r="42" fill="none" stroke="#c8202f" stroke-width="7" stroke-linecap="round" transform="rotate(-90 60 62)" stroke-dasharray="263.9" stroke-dashoffset="0"/>
-      <path d="M44 14c6-8 14-8 16 0-6-3-11-2-16 0zM76 14c-6-8-14-8-16 0 6-3 11-2 16 0z" fill="#1f7a4c"/>
-      <circle cx="56" cy="12" r="4" fill="#d62839"/><circle cx="64" cy="12" r="4" fill="#d62839"/><circle cx="60" cy="7" r="4" fill="#d62839"/>
-      <text id="jnum" x="60" y="74" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="34" fill="#7a1020">20</text>
-    </svg></div><button id="mplay" class="red">▶ Spill klipp</button><span class="ps" id="mps"></span></div>
+    <div class="ctrl" id="mplayrow" hidden><button id="mplay" class="red">▶ Spill klipp</button><span class="ps" id="mps"></span></div>
     <div class="ctrl">
       <button id="mtimer"><span class="timer" id="mt">10</span>&nbsp;Start nedtelling</button>
       <button id="mreveal" class="gold">Vis svar</button>
     </div>
     <div class="a" id="ma" hidden></div>
     <div class="pts" id="mpts"></div>
-    <div class="ctrl"><button id="mgive" class="red">Gi opp</button><button id="mnone">Lukk ruten</button></div>
+    <div class="ctrl"><button id="mnone">Lukk ruten</button></div>
   </div>
 </div>
 
@@ -239,17 +190,14 @@ const SAMPLE={cats:[
   ["Fullfør teksten! (Lim inn Spotify-lenke under «Rediger spørsmål», og velg start og lengde så klippet stopper rett før linja.)",""]]}
 ]};
 const VALS=[100,200,300,400,500];
-const fromSample=()=>({cats:SAMPLE.cats.map(c=>({name:c.name,qs:c.qs.map(([q,a],i)=>({v:VALS[i],q,a,link:"",start:"",len:"",rstart:"",img:"",img2:""}))}))});
+const fromSample=()=>({cats:SAMPLE.cats.map(c=>({name:c.name,qs:c.qs.map(([q,a],i)=>({v:VALS[i],q,a,link:"",start:"",len:""}))}))});
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
-const save=()=>{try{localStorage.setItem("mjs-data",JSON.stringify(data));localStorage.setItem("mjs-game",JSON.stringify(game));return true}catch(e){return false}};
+const save=()=>{try{localStorage.setItem("mjs-data",JSON.stringify(data));localStorage.setItem("mjs-game",JSON.stringify(game))}catch(e){}};
 const pickDbl=()=>{const opts=[];data.cats.forEach((c,ci)=>c.qs.forEach((q,qi)=>{if(qi>=2)opts.push(ci+"-"+qi)}));const out=[];while(out.length<2&&opts.length)out.push(opts.splice(Math.floor(Math.random()*opts.length),1)[0]);return out};
 let data=load("mjs-data",null)||fromSample();
 let game=load("mjs-game",null)||{used:{},teams:[{name:"Lag 1",score:0},{name:"Lag 2",score:0},{name:"Lag 3",score:0}],dbl:null};
-function pickSkal(){return [];const opts=[];data.cats.forEach((c,ci)=>c.qs.forEach((q,qi)=>{const k=ci+"-"+qi;if(!(game.dbl||[]).includes(k))opts.push(k)}));const out=[];while(out.length<3&&opts.length)out.push(opts.splice(Math.floor(Math.random()*opts.length),1)[0]);return out}
-function pickSpecial(){game.dbl=pickDbl();game.skal=pickSkal()}
 if(!Array.isArray(game.dbl)||game.dbl.length<2)game.dbl=pickDbl();
-if(!Array.isArray(game.skal)||game.skal.length<3)game.skal=pickSkal();
 const $=id=>document.getElementById(id);
 let cur=null,tInt=null;
 
@@ -276,46 +224,26 @@ function renderTeams(){
 }
 function render(){renderBoard();renderTeams();save()}
 
-let splashNext=null;const splashSeen=new Set();
-function splash(kind,next){const el=$("splash"),g=kind==="gift";el.className="splash on"+(g?" gift":"");
-  $("spT").textContent=g?"JULEGAVE":"SKÅL";$("spEmo").textContent=g?"🎁🎅🏽":"🍻🥂";
-  $("spS").textContent=g?"Dobbel poengsum på dette spørsmålet!":"Alle hever glasset!";splashNext=next}
-function endSplash(){if(!splashNext)return;const n=splashNext;splashNext=null;$("splash").className="splash";n()}
-function openQ(k){const sk=(game.skal||[]).includes(k),db=(game.dbl||[]).includes(k);
-  if((sk||db)&&!splashSeen.has(k)){splashSeen.add(k);splash(db?"gift":"skal",()=>showQ(k))}else showQ(k)}
-function showQ(k){
+function openQ(k){
   const [ci,qi]=k.split("-").map(Number),c=data.cats[ci],q=c.qs[qi];
   const dbl=(game.dbl||[]).includes(k),val=q.v*(dbl?2:1);cur={k,val};
-  $("mdbl").innerHTML=dbl?`<span class="dbl">Julegave: dobbel pott!</span>`:"";
+  $("mdbl").innerHTML=dbl?`<span class="dbl">Dobbel pott!</span>`:"";
   $("mmeta").textContent=c.name+" · "+val+" poeng";
   $("mq").textContent=q.q;
   const tid=trackId(q.link);sp.hide();$("mps").textContent="";
   $("mplayrow").hidden=!tid;
-  if(tid){cur.clip={uri:"spotify:track:"+tid,start:secs(q.start),len:numSec(q.len,20),rstart:String(q.rstart||"").trim()?secs(q.rstart):null};$("mplay").textContent="▶ Spill "+cur.clip.len+" sek";jclock.reset(cur.clip.len);sp.load(cur.clip.uri)}
+  if(tid){cur.clip={uri:"spotify:track:"+tid,start:secs(q.start),len:Number(q.len)||20,rstart:String(q.rstart||"").trim()?secs(q.rstart):null};$("mplay").textContent="▶ Spill "+cur.clip.len+" sek";sp.load(cur.clip.uri)}
   $("mlink").innerHTML=!tid&&/^https?:\/\//i.test(q.link||"")?`<a class="link" href="${esc(q.link)}" target="_blank" rel="noopener">Åpne lydklipp ↗</a>`:"";
-  $("ma").textContent=q.a;$("ma").hidden=true;$("mreveal").textContent="Vis svar";cur.q=q;syncImg();
+  $("ma").textContent=q.a;$("ma").hidden=true;$("mreveal").textContent="Vis svar";
   $("mpts").innerHTML=game.teams.map((t,i)=>`<div class="pt"><b>${esc(t.name)}</b><div class="row"><button class="ok" data-ok="${i}">Riktig +${val}</button><button data-bad="${i}">Feil −${val}</button></div></div>`).join("");
-  stopT();$("mt").textContent=String(numSec(q.cd,10));$("mt").classList.remove("low");
-  $("mgive").disabled=false;$("mgive").textContent="Gi opp";$("ov").classList.add("on");$("mreveal").focus();
+  stopT();$("mt").textContent="10";$("mt").classList.remove("low");
+  $("ov").classList.add("on");$("mreveal").focus();
 }
-function closeQ(mark){stopT();sp.stop();if(cur&&(mark||cur.scored)){game.used[cur.k]=1}cur=null;$("ov").classList.remove("on");render()}
+function closeQ(mark){stopT();sp.stop();if(cur&&cur.scored){game.used[cur.k]=1}cur=null;$("ov").classList.remove("on");render()}
 function stopT(){clearInterval(tInt);tInt=null}
-const cdLen=()=>numSec(cur&&cur.q&&cur.q.cd,10);
 function startT(n){stopT();let s=n||10;$("mt").textContent=s;$("mt").classList.remove("low");
   tInt=setInterval(()=>{s--;$("mt").textContent=s;if(s<=5)$("mt").classList.add("low");if(s<=0)stopT()},1000)}
-function syncImg(){const im=$("mimg"),q=cur&&cur.q;
-  const src=!q?"":(!$("ma").hidden&&imgSrc(q.img2))?imgSrc(q.img2):imgSrc(q.img);
-  if(src){if(im.getAttribute("src")!==src)im.src=src;im.hidden=false}else{im.hidden=true;im.removeAttribute("src")}
-  im.closest(".card").classList.toggle("hasimg",!im.hidden);fitImg()}
-function fitImg(){const im=$("mimg");if(im.hidden||!im.naturalWidth){im.style.width=im.style.height="";return}
-  const card=im.closest(".card"),cs=getComputedStyle(card),wide=matchMedia("(min-width:1000px)").matches;
-  const inner=card.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-16;
-  const z={s:[.55,.42,.32],m:[.82,.66,.45],l:[1,.86,.5]}[(cur&&cur.q&&cur.q.isz)||"m"]||[.82,.66,.45];
-  const maxW=(wide?(inner-(parseFloat(cs.columnGap)||0))*1.5/2.5:inner)*z[0],maxH=innerHeight*(wide?z[1]:z[2]);
-  const k=Math.min(maxW/im.naturalWidth,maxH/im.naturalHeight);
-  im.style.width=Math.floor(im.naturalWidth*k)+"px";im.style.height=Math.floor(im.naturalHeight*k)+"px"}
-$("mimg").addEventListener("load",fitImg);addEventListener("resize",fitImg);
-function reveal(){const a=$("ma");a.hidden=!a.hidden;if(!a.hidden&&cur&&cur.clip){stopT();sp.playOn(cur.clip)}$("mreveal").textContent=a.hidden?"Vis svar":"Skjul svar";syncImg()}
+function reveal(){const a=$("ma");a.hidden=!a.hidden;if(!a.hidden&&cur&&cur.clip){stopT();sp.playOn(cur.clip)}$("mreveal").textContent=a.hidden?"Vis svar":"Skjul svar"}
 
 $("board").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t&&!t.disabled)openQ(t.dataset.k)});
 $("teams").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
@@ -324,14 +252,11 @@ $("teams").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
   if(b.dataset.del){game.teams.splice(+b.dataset.del,1);render()}});
 $("teams").addEventListener("change",e=>{const i=e.target.dataset.name;if(i!=null){game.teams[+i].name=e.target.value.trim()||"Lag";render()}});
 $("mpts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!cur)return;
-  if(b.dataset.ok){game.teams[+b.dataset.ok].score+=cur.val;cur.scored=true;if($("ma").hidden&&cur.clip){stopT();sp.playOn(cur.clip)}$("ma").hidden=false;$("mreveal").textContent="Skjul svar";syncImg();b.disabled=true;b.textContent="Fikk +"+cur.val;renderTeams();save()}
+  if(b.dataset.ok){game.teams[+b.dataset.ok].score+=cur.val;cur.scored=true;if($("ma").hidden&&cur.clip){stopT();sp.playOn(cur.clip)}$("ma").hidden=false;$("mreveal").textContent="Skjul svar";b.disabled=true;b.textContent="Fikk +"+cur.val;renderTeams();save()}
   else if(b.dataset.bad){game.teams[+b.dataset.bad].score-=cur.val;b.disabled=true;b.textContent="Trukket";renderTeams();save()}});
-$("mreveal").onclick=reveal;$("mplay").onclick=()=>{if(cur&&cur.clip)sp.play(cur.clip)};$("mtimer").onclick=()=>startT(cdLen());
-$("mnone").onclick=()=>closeQ(true);
-$("mgive").onclick=()=>{if(!cur)return;cur.scored=true;if($("ma").hidden){$("ma").hidden=false;$("mreveal").textContent="Skjul svar";syncImg();stopT();if(cur.clip)sp.playOn(cur.clip)}$("mgive").disabled=true;$("mgive").textContent="Ingen fikk det";};$("mx").onclick=()=>closeQ(false);
+$("mreveal").onclick=reveal;$("mplay").onclick=()=>{if(cur&&cur.clip)sp.play(cur.clip)};$("mtimer").onclick=()=>startT(10);
+$("mnone").onclick=()=>closeQ(true);$("mx").onclick=()=>closeQ(false);
 $("ov").addEventListener("click",e=>{if(e.target.id==="ov")closeQ(false)});
-document.addEventListener("keydown",e=>{if(splashNext){if([" ","Enter","Escape"].includes(e.key)){e.preventDefault();endSplash()}return}});
-$("splash").onclick=endSplash;
 document.addEventListener("keydown",e=>{if(!$("ov").classList.contains("on"))return;
   if(e.key==="Escape")closeQ(false);
   else if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();reveal()}});
@@ -340,7 +265,7 @@ let armed=null;
 $("newBtn").onclick=()=>{const b=$("newBtn");
   if(!armed){b.textContent="Sikker? Klikk igjen";armed=setTimeout(()=>{armed=null;b.textContent="Nytt spill"},3000);return}
   clearTimeout(armed);armed=null;b.textContent="Nytt spill";
-  game.used={};game.teams.forEach(t=>t.score=0);pickSpecial();splashSeen.clear();render()};
+  game.used={};game.teams.forEach(t=>t.score=0);game.dbl=pickDbl();render()};
 
 /* editor */
 function renderEd(){
@@ -351,125 +276,30 @@ function renderEd(){
      <textarea data-f="q" data-c="${ci}" data-q="${qi}" placeholder="Spørsmål">${esc(q.q)}</textarea>
      <input data-f="a" data-c="${ci}" data-q="${qi}" value="${esc(q.a)}" placeholder="Svar">
      <input data-f="link" data-c="${ci}" data-q="${qi}" value="${esc(q.link)}" placeholder="Spotify-lenke til låten (valgfritt)">
-     <span class="ps lk" id="lk-${ci}-${qi}">${linkMsg(q.link)}</span>
-     <div class="flds">
-      <label>Start i låten<input data-f="start" data-c="${ci}" data-q="${qi}" value="${esc(q.start)}" placeholder="f.eks. 1:05"></label>
-      <label>Lengde på klippet (sek)<input data-f="len" data-c="${ci}" data-q="${qi}" value="${esc(q.len)}" placeholder="20" inputmode="numeric"></label>
-      <label>Fortsett fra ved «Vis svar»<input data-f="rstart" data-c="${ci}" data-q="${qi}" value="${esc(q.rstart)}" placeholder="f.eks. 2:10"></label>
-      <label>Nedtelling etterpå (sek)<input data-f="cd" data-c="${ci}" data-q="${qi}" value="${esc(q.cd)}" placeholder="10" inputmode="numeric"></label>
-     </div>
-     ${imgRow(ci,qi,q,"img","Bilde (vises med spørsmålet)")}<label style="margin-top:4px">Bildestørrelse</label><select data-f="isz" data-c="${ci}" data-q="${qi}">${[["s","Liten"],["m","Middels"],["l","Stor"]].map(([v,t])=>`<option value="${v}"${(q.isz||"m")===v?" selected":""}>${t}</option>`).join("")}</select>${imgRow(ci,qi,q,"img2","Svarbilde (vises ved «Vis svar», valgfritt)")}
+     <div class="two"><input data-f="start" data-c="${ci}" data-q="${qi}" value="${esc(q.start)}" placeholder="Start, f.eks. 1:05"><input data-f="len" data-c="${ci}" data-q="${qi}" value="${esc(q.len)}" placeholder="Sekunder (20)" inputmode="numeric"></div>
+     <input data-f="rstart" data-c="${ci}" data-q="${qi}" value="${esc(q.rstart)}" placeholder="Fortsett fra ved «Vis svar», f.eks. 2:10 (valgfritt)">
    </div>`).join("")}
    <div class="ctrl" style="justify-content:flex-start;margin-bottom:0"><button data-delcat="${ci}">Fjern kategori</button></div>
   </div>`).join("");
-  if($("json").closest("details").open)$("json").value=JSON.stringify(data);
+  $("json").value=JSON.stringify(data,null,1);
 }
 $("edcats").addEventListener("input",e=>{const t=e.target;
   if(t.dataset.cn!=null)data.cats[+t.dataset.cn].name=t.value;
-  else if(t.dataset.f){data.cats[+t.dataset.c].qs[+t.dataset.q][t.dataset.f]=t.value;if(t.dataset.f==="link"){const m=$("lk-"+t.dataset.c+"-"+t.dataset.q);if(m)m.textContent=linkMsg(t.value)}}
-  else return;
-  queueSave()});
-let saveT=null;
-function saveMsg(ok){const m=$("saveMsg");m.textContent=ok?"Alt er lagret.":"Ble IKKE lagret – det er for lite plass. Fjern et bilde.";m.style.color=ok?"":"#ffc93c"}
-function queueSave(){clearTimeout(saveT);$("saveMsg").textContent="Lagrer …";saveT=setTimeout(()=>{saveT=null;saveMsg(save())},700)}
-function flushSave(){if(saveT){clearTimeout(saveT);saveT=null;saveMsg(save())}}
-addEventListener("pagehide",flushSave);
-document.addEventListener("visibilitychange",()=>{if(document.hidden)flushSave()});
+  else if(t.dataset.f)data.cats[+t.dataset.c].qs[+t.dataset.q][t.dataset.f]=t.value;
+  save()});
 $("edcats").addEventListener("click",e=>{const b=e.target.closest("[data-delcat]");if(!b)return;
-  data.cats.splice(+b.dataset.delcat,1);game.used={};pickSpecial();save();renderEd()});
-$("addCat").onclick=()=>{data.cats.push({name:"Ny kategori",qs:VALS.map(v=>({v,q:"",a:"",link:"",start:"",len:"",rstart:"",img:"",img2:""}))});save();renderEd()};
-$("resetData").onclick=()=>{data=fromSample();game.used={};pickSpecial();save();renderEd()};
-$("editBtn").onclick=()=>{$("snow").style.display="none";$("play").style.display="none";$("ed").classList.add("on");$("editBtn").style.display="none";renderEd()};
-$("edDone").onclick=()=>{flushSave();$("snow").style.display="";$("play").style.display="";$("ed").classList.remove("on");$("editBtn").style.display="";if(!Array.isArray(game.dbl)||game.dbl.length<2)game.dbl=pickDbl();render()};
-$("json").closest("details").addEventListener("toggle",e=>{if(e.target.open)$("json").value=JSON.stringify(data)});
+  data.cats.splice(+b.dataset.delcat,1);game.used={};game.dbl=pickDbl();save();renderEd()});
+$("addCat").onclick=()=>{data.cats.push({name:"Ny kategori",qs:VALS.map(v=>({v,q:"",a:"",link:"",start:"",len:""}))});save();renderEd()};
+$("resetData").onclick=()=>{data=fromSample();game.used={};game.dbl=pickDbl();save();renderEd()};
+$("editBtn").onclick=()=>{$("play").style.display="none";$("ed").classList.add("on");$("editBtn").style.display="none";renderEd()};
+$("edDone").onclick=()=>{$("play").style.display="";$("ed").classList.remove("on");$("editBtn").style.display="";if(!Array.isArray(game.dbl)||game.dbl.length<2)game.dbl=pickDbl();render()};
 $("copyJson").onclick=async()=>{try{await navigator.clipboard.writeText($("json").value);$("jsonMsg").textContent="Kopiert."}catch(e){$("json").select();$("jsonMsg").textContent="Merk teksten og kopier manuelt."}};
-$("findOld").onclick=()=>{const box=$("oldList"),found=[];
-  let keys=[];try{keys=Object.keys(localStorage)}catch(e){}
-  for(const k of keys){if(!/data/i.test(k)||k==="mjs-data")continue;
-    let d=null;try{d=JSON.parse(localStorage.getItem(k))}catch(e){}
-    if(!d||!Array.isArray(d.cats))continue;
-    const n=d.cats.reduce((a,c)=>a+(c.qs||[]).filter(q=>String(q.q||"").trim()).length,0);
-    found.push({k,d,n,names:d.cats.map(c=>String(c.name||"")).join(", ")})}
-  if(!found.length){box.innerHTML='<div class="olditem"><div><b>Fant ingen andre spørsmål i denne nettleseren.</b>Sjekk at du bruker samme PC og nettleser som sist, og samme adresse.</div></div>';return}
-  box.innerHTML=found.map((f,i)=>`<div class="olditem"><div><b>${esc(f.names)}</b>${f.n} spørsmål · lagret som «${esc(f.k)}»</div><button class="gold" data-old="${i}">Hent inn</button></div>`).join("");
-  box.onclick=e=>{const b=e.target.closest("[data-old]");if(!b)return;const f=found[+b.dataset.old];
-    $("json").value=JSON.stringify(f.d);$("loadJson").click();
-    box.innerHTML=`<div class="olditem"><div><b>Hentet inn: ${esc(f.names)}</b>Alt er lagret. Trykk «Ferdig» for å spille.</div></div>`}};
 $("loadJson").onclick=()=>{try{const d=JSON.parse($("json").value);if(!Array.isArray(d.cats))throw 0;
-  d.cats=d.cats.map(c=>({name:String(c.name||""),qs:(c.qs||[]).map((q,i)=>({v:Number(q.v)||VALS[i]||100,q:String(q.q||""),a:String(q.a||""),link:String(q.link||""),start:String(q.start||""),len:String(q.len||""),rstart:String(q.rstart||""),img:keepImg(q.img),img2:keepImg(q.img2),isz:["s","m","l"].includes(q.isz)?q.isz:"m",cd:String(q.cd||"")}))}));
-  data=d;game.used={};pickSpecial();save();renderEd();$("jsonMsg").textContent="Lastet inn."}catch(e){$("jsonMsg").textContent="Kunne ikke lese teksten."}};
-
-/* bildelager (IndexedDB) */
-const IDB={db:null,
-  open(){return new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error("no idb"));const q=indexedDB.open("mjs-bilder",1);
-    q.onupgradeneeded=()=>q.result.createObjectStore("img");q.onsuccess=()=>{this.db=q.result;res()};q.onerror=()=>rej(q.error)})},
-  run(mode,fn){return new Promise((res,rej)=>{const t=this.db.transaction("img",mode),st=t.objectStore("img");let out;const rq=fn(st);if(rq)rq.onsuccess=()=>{out=rq.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)})},
-  put(k,v){return this.run("readwrite",st=>st.put(v,k))},
-  del(k){return this.run("readwrite",st=>st.delete(k))},
-  all(){return new Promise((res,rej)=>{const out={},c=this.db.transaction("img").objectStore("img").openCursor();c.onsuccess=()=>{const x=c.result;if(x){out[x.key]=x.value;x.continue()}else res(out)};c.onerror=()=>rej(c.error)})}};
-let imgCache={},idbOK=false;
-function imgSrc(v){v=String(v||"");if(v.startsWith("idb:"))return imgCache[v.slice(4)]||"";return /^data:image\//.test(v)?v:""}
-function keepImg(v){v=String(v||"");return /^(data:image\/|idb:)/.test(v)?v:""}
-function dropImg(v){v=String(v||"");if(idbOK&&v.startsWith("idb:")){const k=v.slice(4);delete imgCache[k];IDB.del(k).catch(()=>{})}}
-async function initImgs(){
-  try{await IDB.open();imgCache=await IDB.all();idbOK=true}catch(e){idbOK=false;return}
-  let moved=false;
-  for(const c of data.cats)for(const q of c.qs)for(const f of ["img","img2"]){
-    if(/^data:image\//.test(q[f]||"")){const id=f+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-      try{await IDB.put(id,q[f]);imgCache[id]=q[f];q[f]="idb:"+id;moved=true}catch(e){}}}
-  if(moved)save();
-  if($("ed").classList.contains("on"))renderEd()}
-
-/* bilder */
-async function shrink(file){
-  const url=URL.createObjectURL(file);
-  try{const img=new Image();img.src=url;await img.decode();
-    const sc=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
-    const c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);
-    c.getContext("2d").drawImage(img,0,0,c.width,c.height);return c.toDataURL("image/jpeg",0.85)}
-  finally{URL.revokeObjectURL(url)}}
-function imgRow(ci,qi,q,f,label){const v=q[f]||"",id=ci+"-"+qi+"-"+f;
-  return `<label style="margin-top:4px">${esc(label)}</label><div class="imgrow">${imgSrc(v)?`<img src="${esc(imgSrc(v))}" alt="">`:""}<label class="filebtn">${v?"Bytt bilde":"Legg til bilde"}<input type="file" accept="image/*" data-imgc="${ci}" data-imgq="${qi}" data-imgf="${f}" hidden></label>${v?`<button data-rmimg="${id}">Fjern</button>`:""}<span class="ps" id="im-${id}"></span></div>`}
-$("edcats").addEventListener("change",async e=>{const t=e.target;if(t.dataset.imgc==null||!t.files||!t.files[0])return;
-  const ci=+t.dataset.imgc,qi=+t.dataset.imgq,f=t.dataset.imgf==="img2"?"img2":"img",q=data.cats[ci].qs[qi],old=q[f],st=$("im-"+ci+"-"+qi+"-"+f);
-  st.textContent="Leser bildet …";
-  let url;try{url=await shrink(t.files[0])}catch(err){st.textContent="Kunne ikke lese bildet. Prøv JPG eller PNG.";return}
-  if(idbOK){const id=f+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-    try{await IDB.put(id,url)}catch(err){st.textContent="Kunne ikke lagre bildet.";return}
-    imgCache[id]=url;q[f]="idb:"+id;save();dropImg(old);renderEd();return}
-  q[f]=url;
-  if(!save()){q[f]=old;save();st.textContent="Ikke plass til flere bilder. Fjern et annet bilde først.";return}
-  renderEd()});
-$("edcats").addEventListener("click",e=>{const b=e.target.closest("[data-rmimg]");if(!b)return;
-  const [ci,qi,f]=b.dataset.rmimg.split("-");const q=data.cats[+ci].qs[+qi],k=f==="img2"?"img2":"img",old=q[k];q[k]="";save();dropImg(old);renderEd()});
-
-/* jule-ur */
-const jclock={raf:null,t0:0,len:20,C:263.9,
-  set(rem){rem=Math.max(0,rem);$("jnum").textContent=Math.ceil(rem);$("jring").setAttribute("stroke-dashoffset",(this.C*(1-rem/this.len)).toFixed(1));$("jclock").classList.toggle("done",rem<=0)},
-  reset(len){cancelAnimationFrame(this.raf);this.len=len||20;this.set(this.len)},
-  start(len){cancelAnimationFrame(this.raf);this.len=len||20;this.t0=performance.now();
-    const tick=()=>{const rem=this.len-(performance.now()-this.t0)/1000;this.set(rem);if(rem>0)this.raf=requestAnimationFrame(tick)};tick()},
-  freeze(){cancelAnimationFrame(this.raf)}};
-
-/* snø */
-{const cv=$("snow"),cx=cv.getContext("2d");let fl=[],W=0,H=0;
- const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;fl=Array.from({length:Math.round(W/14)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,v:.3+Math.random()*.9,d:Math.random()*6}))};
- size();addEventListener("resize",size);
- const still=true;
- const draw=()=>{cx.clearRect(0,0,W,H);cx.fillStyle="rgba(255,255,255,.75)";
-   for(const f of fl){if(!still){f.y+=f.v;f.d+=.01;f.x+=Math.sin(f.d)*.4;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}}
-     cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}
-   if(!still)requestAnimationFrame(draw)};
- draw()}
+  d.cats=d.cats.map(c=>({name:String(c.name||""),qs:(c.qs||[]).map((q,i)=>({v:Number(q.v)||VALS[i]||100,q:String(q.q||""),a:String(q.a||""),link:String(q.link||""),start:String(q.start||""),len:String(q.len||""),rstart:String(q.rstart||"")}))}));
+  data=d;game.used={};game.dbl=pickDbl();save();renderEd();$("jsonMsg").textContent="Lastet inn."}catch(e){$("jsonMsg").textContent="Kunne ikke lese teksten."}};
 
 /* Spotify Web Playback SDK */
 function trackId(l){const m=String(l||"").match(/track[\/:]([A-Za-z0-9]{22})/);return m?m[1]:null}
-function linkMsg(l){l=String(l||"").trim();if(!l)return "";
-  if(trackId(l))return "✓ Spotify-låt – spilles av i spillet";
-  if(/spotify\.link|spoti\.fi/i.test(l))return "Kortlenke fra mobilen. Åpne den i nettleseren og kopier hele adressen (open.spotify.com/track/…).";
-  if(/open\.spotify\.com\/(album|playlist|artist|episode)/i.test(l))return "Dette er ikke en sanglenke. Kopier lenken til selve låten (Del → Kopier sanglenke).";
-  return "Ikke en Spotify-sanglenke. Vises bare som en lenke i spillet.";}
-function numSec(v,d){v=String(v??"").trim();if(!v)return d;const n=v.includes(":")?secs(v):parseFloat(v.replace(",",".").replace(/[^\d.]/g,""));return n>0?Math.round(n):d}
 function secs(t){t=String(t||"").trim();if(!t)return 0;const p=t.split(":").map(Number);return p.some(isNaN)?0:p.reduce((a,b)=>a*60+b,0)}
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
@@ -502,7 +332,7 @@ const sp={player:null,device:null,timer:null,pending:null,
     const t=this.tok();if(!t)return null;if(t.e>Date.now()+60000)return t.a;if(!t.r)return null;
     try{await this.tokenReq({client_id:cid(),grant_type:"refresh_token",refresh_token:t.r});return this.tok().a}catch(e){return null}},
   logout(){LS.set("mjs-sp-tok",null);if(this.player)this.player.disconnect();this.player=null;this.device=null;this.setStatus("Ikke tilkoblet.")},
-  startTimer(c){clearTimeout(this.timer);jclock.start(c.len);this.timer=setTimeout(()=>{try{this.player.pause()}catch(e){}this.msg("Stopp! Nedtellingen er i gang.");if(cur)startT(cdLen())},c.len*1000)},
+  startTimer(c){clearTimeout(this.timer);this.timer=setTimeout(()=>{try{this.player.pause()}catch(e){}this.msg("Stopp! Nedtellingen er i gang.");if(cur)startT(10)},c.len*1000)},
   async init(){
     await this.handleRedirect();
     if(!this.tok()){if(!$("spStatus").textContent)this.setStatus("Ikke tilkoblet.");return}
@@ -519,63 +349,42 @@ const sp={player:null,device:null,timer:null,pending:null,
       p.connect()};
     const s=document.createElement("script");s.src="https://sdk.scdn.co/spotify-player.js";
     s.onerror=()=>this.setStatus("Fikk ikke lastet Spotify-spilleren. Sjekk nettet.");document.body.appendChild(s)},
-  async playReq(uri,pos){
-    const wait=ms=>new Promise(r=>setTimeout(r,ms));let r=null;
-    for(let i=0;i<3;i++){
-      if(!this.device){await this.reconnect();if(!this.device)return r}
-      const a=await this.access();if(!a)return r;
-      const H={Authorization:"Bearer "+a,"Content-Type":"application/json"};
-      r=await fetch("https://api.spotify.com/v1/me/player/play?device_id="+encodeURIComponent(this.device),{method:"PUT",headers:H,body:JSON.stringify({uris:[uri],position_ms:Math.round(pos*1000)})}).catch(()=>null);
-      if(r&&r.ok)return r;
-      if(r&&r.status===404&&i===0){this.msg("Finner spilleren igjen …");
-        await fetch("https://api.spotify.com/v1/me/player",{method:"PUT",headers:H,body:JSON.stringify({device_ids:[this.device],play:false})}).catch(()=>null);await wait(1500);continue}
-      if(r&&r.status===404&&i===1){await this.reconnect();continue}
-      if(r&&(r.status===502||r.status===503)){await wait(1000);continue}
-      return r}
-    return r},
-  async reconnect(){const p=this.player;if(!p)return;const wait=ms=>new Promise(r=>setTimeout(r,ms));
-    this.msg("Kobler til Spotify-spilleren på nytt …");this.device=null;try{p.disconnect()}catch(e){}
-    await wait(600);try{await p.connect()}catch(e){}
-    for(let i=0;i<40&&!this.device;i++)await wait(250)},
   async play(clip){
-    clearTimeout(this.timer);this.pending=null;jclock.reset(clip.len);
+    clearTimeout(this.timer);this.pending=null;
     if(this.player)this.player.activateElement();
-    if(!this.device)await this.reconnect();
     if(!this.device){this.msg("Spotify er ikke tilkoblet. Koble til under «Rediger spørsmål».");return}
     this.msg("Starter …");
     const a=await this.access();if(!a){this.msg("Innloggingen gikk ut. Koble til på nytt.");return}
     this.pending=clip;
-    const r=await this.playReq(clip.uri,clip.start);
+    const r=await fetch("https://api.spotify.com/v1/me/player/play?device_id="+encodeURIComponent(this.device),{method:"PUT",headers:{Authorization:"Bearer "+a,"Content-Type":"application/json"},body:JSON.stringify({uris:[clip.uri],position_ms:Math.round(clip.start*1000)})}).catch(()=>null);
     if(r&&r.ok)this.lastClip=clip.uri;
-    if(!r||!r.ok){this.pending=null;this.msg(r&&r.status===404?"Fant ikke spilleren. Last inn siden på nytt (Ctrl+Shift+R) og prøv igjen.":"Spotify svarte med feil"+(r?" ("+r.status+")":"")+". Prøv igjen.");return}
+    if(!r||!r.ok){this.pending=null;this.msg("Spotify svarte med feil"+(r?" ("+r.status+")":"")+". Prøv igjen.");return}
     setTimeout(()=>{if(this.pending===clip){this.pending=null;this.msg("Spiller …");this.startTimer(clip)}},2500)},
   async playOn(clip){
-    jclock.freeze();
     clearTimeout(this.timer);this.pending=null;
     if(this.player)this.player.activateElement();
     if(!this.device)return;
     if(clip.rstart!=null){
       if(this.lastClip===clip.uri){try{await this.player.seek(Math.round(clip.rstart*1000));this.player.resume()}catch(e){}this.msg("Spiller videre …");return}
       const a=await this.access();if(!a)return;
-      const r=await this.playReq(clip.uri,clip.rstart);
+      const r=await fetch("https://api.spotify.com/v1/me/player/play?device_id="+encodeURIComponent(this.device),{method:"PUT",headers:{Authorization:"Bearer "+a,"Content-Type":"application/json"},body:JSON.stringify({uris:[clip.uri],position_ms:Math.round(clip.rstart*1000)})}).catch(()=>null);
       if(r&&r.ok)this.lastClip=clip.uri;this.msg(r&&r.ok?"Spiller videre …":"Fikk ikke spilt låten videre.");return}
     if(this.lastClip===clip.uri){try{this.player.resume()}catch(e){}this.msg("Spiller videre …");return}
     let st=null;try{st=await this.player.getCurrentState()}catch(e){}
     const t=st&&st.track_window&&st.track_window.current_track;
     if(t&&(t.uri===clip.uri||t.id===clip.uri.split(":")[2])){if(st.paused)this.player.resume();this.msg("Spiller videre …");return}
     const a=await this.access();if(!a)return;
-    const r=await this.playReq(clip.uri,clip.start);
+    const r=await fetch("https://api.spotify.com/v1/me/player/play?device_id="+encodeURIComponent(this.device),{method:"PUT",headers:{Authorization:"Bearer "+a,"Content-Type":"application/json"},body:JSON.stringify({uris:[clip.uri],position_ms:Math.round(clip.start*1000)})}).catch(()=>null);
     if(r&&r.ok)this.lastClip=clip.uri;
     this.msg(r&&r.ok?"Spiller …":"Fikk ikke spilt låten videre.")},
-  watch(){let hidAt=0;document.addEventListener("visibilitychange",()=>{if(document.hidden){hidAt=Date.now()}else if(this.player&&hidAt&&Date.now()-hidAt>5*60000){this.reconnect()}})},
-  stop(){clearTimeout(this.timer);jclock.freeze();this.pending=null;this.lastClip=null;if(this.player)try{this.player.pause()}catch(e){}},
+  stop(){clearTimeout(this.timer);this.pending=null;this.lastClip=null;if(this.player)try{this.player.pause()}catch(e){}},
   load(){},show(){},hide(){}};
 $("spCid").value=cid();$("spRedir").value=sp.redirect();
 $("spCid").addEventListener("input",e=>LS.set("mjs-sp-cid",e.target.value.trim()));
 $("spCopy").onclick=async()=>{try{await navigator.clipboard.writeText(sp.redirect());$("spCopy").textContent="Kopiert"}catch(e){$("spRedir").select()}};
 $("spLogin").onclick=()=>sp.login();$("spOut").onclick=()=>sp.logout();
 
-render();sp.init();sp.watch();initImgs();
+render();sp.init();
 }
 </script>
 </body>
