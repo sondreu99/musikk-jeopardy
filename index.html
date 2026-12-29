@@ -519,16 +519,35 @@ const sp={player:null,device:null,timer:null,pending:null,
       p.connect()};
     const s=document.createElement("script");s.src="https://sdk.scdn.co/spotify-player.js";
     s.onerror=()=>this.setStatus("Fikk ikke lastet Spotify-spilleren. Sjekk nettet.");document.body.appendChild(s)},
+  async playReq(uri,pos){
+    const wait=ms=>new Promise(r=>setTimeout(r,ms));let r=null;
+    for(let i=0;i<3;i++){
+      if(!this.device){await this.reconnect();if(!this.device)return r}
+      const a=await this.access();if(!a)return r;
+      const H={Authorization:"Bearer "+a,"Content-Type":"application/json"};
+      r=await fetch("https://api.spotify.com/v1/me/player/play?device_id="+encodeURIComponent(this.device),{method:"PUT",headers:H,body:JSON.stringify({uris:[uri],position_ms:Math.round(pos*1000)})}).catch(()=>null);
+      if(r&&r.ok)return r;
+      if(r&&r.status===404&&i===0){this.msg("Finner spilleren igjen …");
+        await fetch("https://api.spotify.com/v1/me/player",{method:"PUT",headers:H,body:JSON.stringify({device_ids:[this.device],play:false})}).catch(()=>null);await wait(1500);continue}
+      if(r&&r.status===404&&i===1){await this.reconnect();continue}
+      if(r&&(r.status===502||r.status===503)){await wait(1000);continue}
+      return r}
+    return r},
+  async reconnect(){const p=this.player;if(!p)return;const wait=ms=>new Promise(r=>setTimeout(r,ms));
+    this.msg("Kobler til Spotify-spilleren på nytt …");this.device=null;try{p.disconnect()}catch(e){}
+    await wait(600);try{await p.connect()}catch(e){}
+    for(let i=0;i<40&&!this.device;i++)await wait(250)},
   async play(clip){
     clearTimeout(this.timer);this.pending=null;jclock.reset(clip.len);
     if(this.player)this.player.activateElement();
+    if(!this.device)await this.reconnect();
     if(!this.device){this.msg("Spotify er ikke tilkoblet. Koble til under «Rediger spørsmål».");return}
     this.msg("Starter …");
     const a=await this.access();if(!a){this.msg("Innloggingen gikk ut. Koble til på nytt.");return}
     this.pending=clip;
-    const r=await fetch("https://api.spotify.com/v1/me/player/play?device_id="+encodeURIComponent(this.device),{method:"PUT",headers:{Authorization:"Bearer "+a,"Content-Type":"application/json"},body:JSON.stringify({uris:[clip.uri],position_ms:Math.round(clip.start*1000)})}).catch(()=>null);
+    const r=await this.playReq(clip.uri,clip.start);
     if(r&&r.ok)this.lastClip=clip.uri;
-    if(!r||!r.ok){this.pending=null;this.msg("Spotify svarte med feil"+(r?" ("+r.status+")":"")+". Prøv igjen.");return}
+    if(!r||!r.ok){this.pending=null;this.msg(r&&r.status===404?"Fant ikke spilleren. Last inn siden på nytt (Ctrl+Shift+R) og prøv igjen.":"Spotify svarte med feil"+(r?" ("+r.status+")":"")+". Prøv igjen.");return}
     setTimeout(()=>{if(this.pending===clip){this.pending=null;this.msg("Spiller …");this.startTimer(clip)}},2500)},
   async playOn(clip){
     jclock.freeze();
@@ -538,16 +557,17 @@ const sp={player:null,device:null,timer:null,pending:null,
     if(clip.rstart!=null){
       if(this.lastClip===clip.uri){try{await this.player.seek(Math.round(clip.rstart*1000));this.player.resume()}catch(e){}this.msg("Spiller videre …");return}
       const a=await this.access();if(!a)return;
-      const r=await fetch("https://api.spotify.com/v1/me/player/play?device_id="+encodeURIComponent(this.device),{method:"PUT",headers:{Authorization:"Bearer "+a,"Content-Type":"application/json"},body:JSON.stringify({uris:[clip.uri],position_ms:Math.round(clip.rstart*1000)})}).catch(()=>null);
+      const r=await this.playReq(clip.uri,clip.rstart);
       if(r&&r.ok)this.lastClip=clip.uri;this.msg(r&&r.ok?"Spiller videre …":"Fikk ikke spilt låten videre.");return}
     if(this.lastClip===clip.uri){try{this.player.resume()}catch(e){}this.msg("Spiller videre …");return}
     let st=null;try{st=await this.player.getCurrentState()}catch(e){}
     const t=st&&st.track_window&&st.track_window.current_track;
     if(t&&(t.uri===clip.uri||t.id===clip.uri.split(":")[2])){if(st.paused)this.player.resume();this.msg("Spiller videre …");return}
     const a=await this.access();if(!a)return;
-    const r=await fetch("https://api.spotify.com/v1/me/player/play?device_id="+encodeURIComponent(this.device),{method:"PUT",headers:{Authorization:"Bearer "+a,"Content-Type":"application/json"},body:JSON.stringify({uris:[clip.uri],position_ms:Math.round(clip.start*1000)})}).catch(()=>null);
+    const r=await this.playReq(clip.uri,clip.start);
     if(r&&r.ok)this.lastClip=clip.uri;
     this.msg(r&&r.ok?"Spiller …":"Fikk ikke spilt låten videre.")},
+  watch(){let hidAt=0;document.addEventListener("visibilitychange",()=>{if(document.hidden){hidAt=Date.now()}else if(this.player&&hidAt&&Date.now()-hidAt>5*60000){this.reconnect()}})},
   stop(){clearTimeout(this.timer);jclock.freeze();this.pending=null;this.lastClip=null;if(this.player)try{this.player.pause()}catch(e){}},
   load(){},show(){},hide(){}};
 $("spCid").value=cid();$("spRedir").value=sp.redirect();
@@ -555,7 +575,7 @@ $("spCid").addEventListener("input",e=>LS.set("mjs-sp-cid",e.target.value.trim()
 $("spCopy").onclick=async()=>{try{await navigator.clipboard.writeText(sp.redirect());$("spCopy").textContent="Kopiert"}catch(e){$("spRedir").select()}};
 $("spLogin").onclick=()=>sp.login();$("spOut").onclick=()=>sp.logout();
 
-render();sp.init();initImgs();
+render();sp.init();sp.watch();initImgs();
 }
 </script>
 </body>
